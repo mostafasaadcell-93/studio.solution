@@ -191,8 +191,8 @@ export default function UiGallery() {
             </View>
           </View>
           <TextField label={t('dev.noteLabel')} placeholder={t('dev.notePlaceholder')} value={note} onChangeText={setNote} maxLength={200} maxLengthCounter multiline />
-          <TextField label={t('dev.errorLabel')} value="71 234 567" error={t('dev.errorMessage')} prefix="+961" />
-          <TextField label="Price" value="1,200" prefix="$" keyboardType="numeric" />
+          <TextField label={t('dev.errorLabel')} value="71 234 567" error={t('dev.errorMessage')} prefix="+961" ltr />
+          <TextField label="Price" value="1,200" prefix="$" keyboardType="numeric" ltr />
         </Section>
 
         <Section title={t('dev.controls')}>

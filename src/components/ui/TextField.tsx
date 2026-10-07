@@ -18,11 +18,13 @@ type FieldProps = Omit<TextInputProps, 'style'> & {
   maxLengthCounter?: boolean;
   /** Text shown before the value, e.g. "$" or "+961". */
   prefix?: string;
+  /** Always left-to-right, even in Arabic (phone numbers, prices). */
+  ltr?: boolean;
 };
 
 /** 56px field with the overline label inside the box (DESIGN_SYSTEM §3). */
 export const TextField = forwardRef<TextInput, FieldProps>(function TextField(
-  { label, error, helper, maxLengthCounter, prefix, multiline, value, maxLength, onFocus, onBlur, ...rest },
+  { label, error, helper, maxLengthCounter, prefix, ltr, multiline, value, maxLength, onFocus, onBlur, ...rest },
   ref,
 ) {
   const [focused, setFocused] = useState(false);
@@ -43,10 +45,10 @@ export const TextField = forwardRef<TextInput, FieldProps>(function TextField(
           paddingBottom: multiline ? 10 : 6,
         }}
       >
-        <Text variant="overline" color="ink3" style={{ fontSize: 11 }}>
+        <Text variant="overline" color="ink3" style={{ fontSize: 11 }} numberOfLines={1}>
           {label}
         </Text>
-        <View style={{ flexDirection: 'row', alignItems: multiline ? 'flex-start' : 'center', gap: 4 }}>
+        <View style={{ flexDirection: ltr && isArabic ? 'row-reverse' : 'row', alignItems: multiline ? 'flex-start' : 'center', gap: 4 }}>
           {prefix ? (
             <Text variant="bodyStrong" color="ink2" ltr>
               {prefix}
@@ -73,7 +75,8 @@ export const TextField = forwardRef<TextInput, FieldProps>(function TextField(
                 flex: 1,
                 padding: 0,
                 minHeight: 22,
-                textAlign: isArabic ? 'right' : 'left',
+                textAlign: isArabic && !ltr ? 'right' : 'left',
+                writingDirection: ltr ? 'ltr' : 'auto',
                 textAlignVertical: multiline ? 'top' : 'center',
                 outlineStyle: 'none',
               } as object,
@@ -175,7 +178,7 @@ export function SelectField({ label, value, placeholder, onPress, icon: Icon, er
       >
         {Icon ? <Icon size={18} color={colors.ink2} strokeWidth={1.8} /> : null}
         <View style={{ flex: 1 }}>
-          <Text variant="overline" color="ink3" style={{ fontSize: 11 }}>
+          <Text variant="overline" color="ink3" style={{ fontSize: 11 }} numberOfLines={1}>
             {label}
           </Text>
           <Text variant="bodyStrong" color={value ? 'ink' : 'ink3'} numberOfLines={1}>
