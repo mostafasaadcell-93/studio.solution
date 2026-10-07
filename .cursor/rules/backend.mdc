@@ -1,0 +1,23 @@
+---
+description: Supabase database, functions and payments rules
+globs: supabase/**,src/lib/supabase.ts,src/features/**/api.ts
+alwaysApply: false
+---
+
+# Backend rules
+
+- New schema changes = a **new** migration (`supabase migration new <name>`). Never edit an applied migration.
+- Enable RLS on every new table in the same migration, with explicit policies. Default deny.
+- Business actions are `SECURITY DEFINER` functions with `set search_path = public`, that:
+  1. check `auth.uid()` and the caller's role/ownership,
+  2. lock the rows they change (`select … for update`),
+  3. validate the current status before transitioning,
+  4. write `booking_events` / `audit_log` rows,
+  5. raise clear error codes (`raise exception 'QUOTE_EXPIRED' using errcode = 'P0001'`) that the app maps to translated messages. Exception: contact-filter violations must be *recorded*, so functions return `{ok:false, error:'CONTACT_INFO_BLOCKED'}` instead of raising, and triggers blank/revert the text instead of raising (see `docs/DATABASE.md`).
+- `revoke all on function x from public, anon;` then grant only what's needed.
+- Money: `numeric(12,2)`, USD. Every money event writes balanced `ledger_entries` with one `txn_id` (sum = 0). Balances come from views, never stored columns.
+- Webhooks and jobs are idempotent (unique `provider_ref`, status checks before acting).
+- Edge Functions: validate input with zod, verify the caller's JWT (except the provider webhook, which verifies the provider signature/secret and re-checks status with the provider). Secrets via `supabase secrets set`, never committed.
+- Dates: store `date`/`time` for job dates, `timestamptz` for events. Compute "due", "expired" and reminders in `Asia/Beirut`.
+- After schema changes regenerate types: `supabase gen types typescript --linked > src/lib/database.types.ts`.
+- Write SQL tests for money functions in `supabase/tests/` (pgTAP) — at minimum: deposit settle, release, each cancellation case, dispute split, payout request/sent/reject, ledger sums to zero.

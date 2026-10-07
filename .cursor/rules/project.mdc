@@ -1,0 +1,43 @@
+---
+description: Core rules for the Creative Hub app — always apply
+alwaysApply: true
+---
+
+# Creative Hub — project rules
+
+You are building **Creative Hub**, a Lebanon marketplace where clients book creatives (photographers, videographers, editors, designers…) and **pay only inside the app**; the platform holds money in escrow and keeps a commission. Payments go through **Whish**.
+
+## Sources of truth (read before changing related code)
+- `docs/PRODUCT_SPEC.md` — what the app does and every business rule. It wins over anything else.
+- `docs/PAYMENTS.md` — money flows, ledger, provider interface.
+- `docs/DATABASE.md` — tables, RLS, functions, jobs, buckets.
+- `docs/DESIGN_SYSTEM.md` + `design/screens/*.html` — the look. Match the mockups.
+- `docs/SCREENS.md` — routes and screen contents.
+- `data/lebanon-locations.json`, `data/catalog.json` — seed data. Never hardcode governorates, cities, categories or questions in components.
+If a request conflicts with these files, stop and say so instead of guessing.
+
+## Stack (do not swap without asking)
+Expo (latest stable SDK) + TypeScript (strict) + Expo Router (`src/app`) · Supabase (Postgres, Auth, Storage, Realtime, Edge Functions in Deno, pg_cron) · @tanstack/react-query for server state · zustand only for small UI state · react-hook-form + zod for forms · i18next + react-i18next + expo-localization (en, ar with RTL) · expo-image · lucide-react-native · react-native-reanimated · @gorhom/bottom-sheet · expo-web-browser (payment redirect) · expo-notifications · expo-image-picker · date-fns + date-fns-tz (Asia/Beirut).
+
+## Folder layout
+```
+src/app/            routes only (thin screens that compose features)
+src/features/<x>/   api.ts (queries/mutations), hooks, components, schema.ts (zod)
+src/components/ui/  design-system primitives (Button, Chip, Card, …)
+src/theme/          tokens.ts, typography.ts
+src/lib/            supabase.ts, database.types.ts (generated), money.ts, dates.ts, contactFilter.ts
+src/i18n/           index.ts, en.json, ar.json
+supabase/migrations/, supabase/functions/, supabase/seed.sql
+```
+
+## Golden rules
+1. **Money and status changes happen only on the server** (SQL `SECURITY DEFINER` functions or Edge Functions). The app never inserts/updates payments, ledger, bookings status, balances, strikes or settings directly.
+2. **RLS on every table.** Never use the service-role key in the app. Only `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` are allowed in app code.
+3. **Contact protection**: no free-text channel between client and creative before the deposit is paid. Every free-text field is checked by the DB contact filter; the app mirrors it (`src/lib/contactFilter.ts`) for instant feedback only.
+4. **No fake data in production code paths.** Demo/seed data only in `supabase/seed.sql` or dev screens.
+5. **i18n for every user-facing string** (`t('…')`), in both `en.json` and `ar.json`. Styles use start/end, never left/right.
+6. **Use the UI primitives** from `src/components/ui`. No inline hex colors in screens — use `tokens.ts`.
+7. Money in the app is displayed with `formatUsd()` from `src/lib/money.ts`; never compute fees in the app except for *previews* that mirror server rules, and label them as estimates in code comments.
+8. Every screen handles **loading, empty, error** states.
+9. Keep changes scoped to the current task. Don't refactor unrelated files. Don't delete migrations.
+10. After finishing a task: run `npx tsc --noEmit` and `npx expo lint`, fix errors, then summarize what changed and **how to test it** in plain language.

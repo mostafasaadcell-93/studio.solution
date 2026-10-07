@@ -1,0 +1,18 @@
+---
+description: UI and design rules for screens and components
+globs: src/app/**,src/components/**,src/features/**/components/**
+alwaysApply: false
+---
+
+# UI rules
+
+- Before building or changing a screen, open its mockup in `design/screens/` (and any screenshot attached to the chat) and match it: spacing, sizes, radii, colors, font weights, copy.
+- Colors, radii and spacing come only from `src/theme/tokens.ts`. Fonts from `src/theme/typography.ts` (Fraunces for display/money, Plus Jakarta Sans for UI, IBM Plex Sans Arabic when locale is `ar`).
+- No shadows except the segmented-control thumb. Cards use a 1 px `line` border.
+- White text never sits on amber. Amber fills always carry ink text.
+- Touch targets ≥ 44. Icon-only buttons need `accessibilityLabel`.
+- Use `expo-image` for all images, with a placeholder.
+- Bottom CTAs use `<BottomBar>`; lists use `FlashList` or `FlatList` with keys, never `.map` inside a ScrollView for long lists.
+- RTL: `paddingStart/End`, `marginStart/End`, `start/end` positions; flip directional icons with `I18nManager.isRTL`.
+- Every async screen: skeleton while loading, `EmptyState` when empty, inline error with Retry.
+- Copy: short, warm, explicit about money. Put all strings in `src/i18n/en.json` and `ar.json`.

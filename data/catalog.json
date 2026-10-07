@@ -1,0 +1,105 @@
+{
+  "_note": "Categories, job types, preset questions and budget bands. work_mode decides which request form a client sees: on_site (date, time, hours, location) or remote (deadline, deliverables, no location).",
+  "categories": [
+    {
+      "id": "photographer", "name_en": "Photographers", "short_en": "Photo", "name_ar": "مصورون فوتوغرافيون", "short_ar": "تصوير", "icon": "camera", "work_mode": "on_site", "sort": 1,
+      "questions": [
+        {"id": "photo_drone", "en": "Do you offer drone shots?", "ar": "هل تقدّم لقطات بالدرون؟"},
+        {"id": "photo_album", "en": "Is a printed album included?", "ar": "هل الألبوم المطبوع مشمول؟"},
+        {"id": "photo_teaser", "en": "Can you deliver a teaser within a week?", "ar": "هل يمكنك تسليم معاينة خلال أسبوع؟"},
+        {"id": "photo_second", "en": "Do you bring a second shooter?", "ar": "هل تحضر مصوّراً ثانياً؟"},
+        {"id": "photo_raw", "en": "Are unedited (RAW) files included?", "ar": "هل الملفات الخام غير المعدّلة مشمولة؟"}
+      ]
+    },
+    {
+      "id": "videographer", "name_en": "Videographers", "short_en": "Video", "name_ar": "مصورو فيديو", "short_ar": "فيديو", "icon": "video", "work_mode": "on_site", "sort": 2,
+      "questions": [
+        {"id": "video_highlight", "en": "Is a highlight film included?", "ar": "هل فيلم اللقطات المميزة مشمول؟"},
+        {"id": "video_full", "en": "Do you film the full ceremony?", "ar": "هل تصوّر الحفل كاملاً؟"},
+        {"id": "video_drone", "en": "Do you offer drone footage?", "ar": "هل تقدّم تصويراً بالدرون؟"},
+        {"id": "video_sde", "en": "Can you do a same-day edit?", "ar": "هل يمكنك المونتاج في اليوم نفسه؟"},
+        {"id": "video_second", "en": "Is a second camera operator included?", "ar": "هل مصوّر ثانٍ مشمول؟"}
+      ]
+    },
+    {
+      "id": "editor", "name_en": "Editors", "short_en": "Editing", "name_ar": "محرّرو فيديو وصور", "short_ar": "مونتاج", "icon": "scissors", "work_mode": "remote", "sort": 3,
+      "questions": [
+        {"id": "edit_color", "en": "Is color grading included?", "ar": "هل تصحيح الألوان مشمول؟"},
+        {"id": "edit_subs", "en": "Are subtitles included?", "ar": "هل الترجمة المكتوبة مشمولة؟"},
+        {"id": "edit_revisions", "en": "Are 2 or more revision rounds included?", "ar": "هل جولتا تعديل أو أكثر مشمولتان؟"},
+        {"id": "edit_fast", "en": "Can you deliver within 7 days?", "ar": "هل يمكنك التسليم خلال 7 أيام؟"},
+        {"id": "edit_music", "en": "Is licensed music included?", "ar": "هل الموسيقى المرخّصة مشمولة؟"}
+      ]
+    },
+    {
+      "id": "designer", "name_en": "Designers", "short_en": "Design", "name_ar": "مصممون", "short_ar": "تصميم", "icon": "pen-tool", "work_mode": "remote", "sort": 4,
+      "questions": [
+        {"id": "design_source", "en": "Are source files included?", "ar": "هل الملفات المصدرية مشمولة؟"},
+        {"id": "design_revisions", "en": "Are 2 or more revision rounds included?", "ar": "هل جولتا تعديل أو أكثر مشمولتان؟"},
+        {"id": "design_print", "en": "Is a print-ready version included?", "ar": "هل نسخة جاهزة للطباعة مشمولة؟"},
+        {"id": "design_fast", "en": "Can you deliver within 7 days?", "ar": "هل يمكنك التسليم خلال 7 أيام؟"},
+        {"id": "design_social", "en": "Are social media sizes included?", "ar": "هل مقاسات السوشيال ميديا مشمولة؟"}
+      ]
+    },
+    {
+      "id": "filmmaker", "name_en": "Filmmakers & directors", "short_en": "Film", "name_ar": "صنّاع أفلام ومخرجون", "short_ar": "أفلام", "icon": "clapperboard", "work_mode": "on_site", "sort": 5,
+      "questions": [
+        {"id": "film_script", "en": "Is scriptwriting included?", "ar": "هل كتابة السيناريو مشمولة؟"},
+        {"id": "film_casting", "en": "Is casting included?", "ar": "هل اختيار الممثلين مشمول؟"},
+        {"id": "film_gear", "en": "Is equipment included?", "ar": "هل المعدّات مشمولة؟"},
+        {"id": "film_post", "en": "Is post-production included?", "ar": "هل مرحلة ما بعد الإنتاج مشمولة؟"},
+        {"id": "film_permits", "en": "Can you handle location permits?", "ar": "هل يمكنك تأمين تصاريح التصوير؟"}
+      ]
+    },
+    {
+      "id": "drone", "name_en": "Drone operators", "short_en": "Drone", "name_ar": "مشغّلو درون", "short_ar": "درون", "icon": "drone", "work_mode": "on_site", "sort": 6,
+      "questions": [
+        {"id": "drone_permit", "en": "Can you handle the flight permit?", "ar": "هل يمكنك تأمين تصريح الطيران؟"},
+        {"id": "drone_4k", "en": "Is 4K footage included?", "ar": "هل التصوير بدقة 4K مشمول؟"},
+        {"id": "drone_edit", "en": "Is edited footage included?", "ar": "هل الفيديو المُعدّل مشمول؟"},
+        {"id": "drone_photos", "en": "Are still photos included?", "ar": "هل الصور الثابتة مشمولة؟"}
+      ]
+    },
+    {
+      "id": "content_creator", "name_en": "Content creators", "short_en": "Content", "name_ar": "صنّاع محتوى", "short_ar": "محتوى", "icon": "sparkles", "work_mode": "on_site", "sort": 7,
+      "questions": [
+        {"id": "content_post", "en": "Will you post on your own accounts?", "ar": "هل ستنشر على حساباتك الخاصة؟"},
+        {"id": "content_script", "en": "Is scripting included?", "ar": "هل كتابة النص مشمولة؟"},
+        {"id": "content_edit", "en": "Is editing included?", "ar": "هل المونتاج مشمول؟"},
+        {"id": "content_raw", "en": "Are raw clips included?", "ar": "هل المقاطع الخام مشمولة؟"}
+      ]
+    },
+    {
+      "id": "motion", "name_en": "Motion & animation", "short_en": "Motion", "name_ar": "موشن ورسوم متحركة", "short_ar": "موشن", "icon": "play-circle", "work_mode": "remote", "sort": 8,
+      "questions": [
+        {"id": "motion_vo", "en": "Is voice-over included?", "ar": "هل التعليق الصوتي مشمول؟"},
+        {"id": "motion_music", "en": "Is licensed music included?", "ar": "هل الموسيقى المرخّصة مشمولة؟"},
+        {"id": "motion_revisions", "en": "Are 2 or more revision rounds included?", "ar": "هل جولتا تعديل أو أكثر مشمولتان؟"},
+        {"id": "motion_source", "en": "Are project files included?", "ar": "هل ملفات المشروع مشمولة؟"}
+      ]
+    }
+  ],
+  "event_types": [
+    {"id": "wedding", "name_en": "Wedding", "name_ar": "زفاف"},
+    {"id": "engagement", "name_en": "Engagement", "name_ar": "خطوبة"},
+    {"id": "birthday", "name_en": "Birthday", "name_ar": "عيد ميلاد"},
+    {"id": "corporate", "name_en": "Corporate event", "name_ar": "حدث شركة"},
+    {"id": "portrait", "name_en": "Portrait", "name_ar": "جلسة تصوير شخصية"},
+    {"id": "product", "name_en": "Product shoot", "name_ar": "تصوير منتجات"},
+    {"id": "music_video", "name_en": "Music video", "name_ar": "فيديو كليب"},
+    {"id": "real_estate", "name_en": "Real estate", "name_ar": "عقارات"},
+    {"id": "social_media", "name_en": "Social media", "name_ar": "سوشيال ميديا"},
+    {"id": "other", "name_en": "Other", "name_ar": "غير ذلك"}
+  ],
+  "project_types": [
+    {"id": "video_edit", "name_en": "Video editing", "name_ar": "مونتاج فيديو"},
+    {"id": "photo_retouch", "name_en": "Photo retouching", "name_ar": "تعديل صور"},
+    {"id": "logo_brand", "name_en": "Logo & brand", "name_ar": "شعار وهوية"},
+    {"id": "social_design", "name_en": "Social media designs", "name_ar": "تصاميم سوشيال ميديا"},
+    {"id": "print_design", "name_en": "Print design", "name_ar": "تصاميم مطبوعة"},
+    {"id": "motion_graphics", "name_en": "Motion graphics", "name_ar": "موشن غرافيك"},
+    {"id": "animation", "name_en": "Animation", "name_ar": "رسوم متحركة"},
+    {"id": "other", "name_en": "Other", "name_ar": "غير ذلك"}
+  ],
+  "budget_bands_note": "Show 4 budget bands built from the creative's starting price P, rounded to the nearest $50: Under P · P to 1.5P · 1.5P to 2P · 2P+. Store budget_min_usd and budget_max_usd (null for open-ended)."
+}

@@ -1,0 +1,129 @@
+{
+  "_note": "Lebanon's 9 governorates with main cities/areas. Ids are stable slugs used in the database. Add cities later by appending; never rename an id.",
+  "governorates": [
+    {
+      "id": "beirut", "name_en": "Beirut", "name_ar": "بيروت", "sort": 1,
+      "cities": [
+        {"id": "achrafieh", "name_en": "Achrafieh", "name_ar": "الأشرفية"},
+        {"id": "hamra", "name_en": "Hamra", "name_ar": "الحمرا"},
+        {"id": "ras-beirut", "name_en": "Ras Beirut", "name_ar": "رأس بيروت"},
+        {"id": "verdun", "name_en": "Verdun", "name_ar": "فردان"},
+        {"id": "mar-mikhael", "name_en": "Mar Mikhael", "name_ar": "مار مخايل"},
+        {"id": "gemmayzeh", "name_en": "Gemmayzeh", "name_ar": "الجميزة"},
+        {"id": "badaro", "name_en": "Badaro", "name_ar": "بدارو"},
+        {"id": "downtown-beirut", "name_en": "Downtown", "name_ar": "وسط بيروت"},
+        {"id": "ain-el-mreisseh", "name_en": "Ain El Mreisseh", "name_ar": "عين المريسة"},
+        {"id": "mazraa", "name_en": "Mazraa", "name_ar": "المزرعة"},
+        {"id": "tariq-el-jdideh", "name_en": "Tariq El Jdideh", "name_ar": "طريق الجديدة"},
+        {"id": "ras-el-nabeh", "name_en": "Ras El Nabeh", "name_ar": "راس النبع"}
+      ]
+    },
+    {
+      "id": "mount-lebanon", "name_en": "Mount Lebanon", "name_ar": "جبل لبنان", "sort": 2,
+      "cities": [
+        {"id": "baabda", "name_en": "Baabda", "name_ar": "بعبدا"},
+        {"id": "hazmieh", "name_en": "Hazmieh", "name_ar": "الحازمية"},
+        {"id": "aley", "name_en": "Aley", "name_ar": "عاليه"},
+        {"id": "choueifat", "name_en": "Choueifat", "name_ar": "الشويفات"},
+        {"id": "jdeideh", "name_en": "Jdeideh", "name_ar": "الجديدة"},
+        {"id": "broummana", "name_en": "Broummana", "name_ar": "برمانا"},
+        {"id": "dbayeh", "name_en": "Dbayeh", "name_ar": "ضبية"},
+        {"id": "antelias", "name_en": "Antelias", "name_ar": "أنطلياس"},
+        {"id": "deir-el-qamar", "name_en": "Deir el Qamar", "name_ar": "دير القمر"},
+        {"id": "hadath", "name_en": "Hadath", "name_ar": "الحدث"},
+        {"id": "bhamdoun", "name_en": "Bhamdoun", "name_ar": "بحمدون"},
+        {"id": "damour", "name_en": "Damour", "name_ar": "الدامور"},
+        {"id": "beiteddine", "name_en": "Beiteddine", "name_ar": "بيت الدين"},
+        {"id": "sin-el-fil", "name_en": "Sin el Fil", "name_ar": "سن الفيل"},
+        {"id": "jal-el-dib", "name_en": "Jal el Dib", "name_ar": "جل الديب"},
+        {"id": "bikfaya", "name_en": "Bikfaya", "name_ar": "بكفيا"}
+      ]
+    },
+    {
+      "id": "keserwan-jbeil", "name_en": "Keserwan-Jbeil", "name_ar": "كسروان - جبيل", "sort": 3,
+      "cities": [
+        {"id": "jounieh", "name_en": "Jounieh", "name_ar": "جونية"},
+        {"id": "kaslik", "name_en": "Kaslik", "name_ar": "الكسليك"},
+        {"id": "zouk-mosbeh", "name_en": "Zouk Mosbeh", "name_ar": "ذوق مصبح"},
+        {"id": "ajaltoun", "name_en": "Ajaltoun", "name_ar": "عجلتون"},
+        {"id": "faraya", "name_en": "Faraya", "name_ar": "فاريا"},
+        {"id": "harissa", "name_en": "Harissa", "name_ar": "حريصا"},
+        {"id": "byblos", "name_en": "Byblos (Jbeil)", "name_ar": "جبيل"},
+        {"id": "amchit", "name_en": "Amchit", "name_ar": "عمشيت"},
+        {"id": "qartaba", "name_en": "Qartaba", "name_ar": "قرطبا"}
+      ]
+    },
+    {
+      "id": "north", "name_en": "North", "name_ar": "الشمال", "sort": 4,
+      "cities": [
+        {"id": "tripoli", "name_en": "Tripoli", "name_ar": "طرابلس"},
+        {"id": "el-mina", "name_en": "El Mina", "name_ar": "الميناء"},
+        {"id": "batroun", "name_en": "Batroun", "name_ar": "البترون"},
+        {"id": "chekka", "name_en": "Chekka", "name_ar": "شكا"},
+        {"id": "amioun", "name_en": "Amioun (Koura)", "name_ar": "أميون (الكورة)"},
+        {"id": "zgharta", "name_en": "Zgharta", "name_ar": "زغرتا"},
+        {"id": "ehden", "name_en": "Ehden", "name_ar": "إهدن"},
+        {"id": "bcharre", "name_en": "Bcharre", "name_ar": "بشري"},
+        {"id": "minieh", "name_en": "Minieh", "name_ar": "المنية"},
+        {"id": "sir-el-danniyeh", "name_en": "Sir El Danniyeh", "name_ar": "سير الضنية"}
+      ]
+    },
+    {
+      "id": "akkar", "name_en": "Akkar", "name_ar": "عكار", "sort": 5,
+      "cities": [
+        {"id": "halba", "name_en": "Halba", "name_ar": "حلبا"},
+        {"id": "qobayat", "name_en": "Qobayat", "name_ar": "القبيات"},
+        {"id": "bebnine", "name_en": "Bebnine", "name_ar": "ببنين"},
+        {"id": "berkayel", "name_en": "Berkayel", "name_ar": "برقايل"},
+        {"id": "akkar-al-atika", "name_en": "Akkar al-Atika", "name_ar": "عكار العتيقة"}
+      ]
+    },
+    {
+      "id": "beqaa", "name_en": "Beqaa", "name_ar": "البقاع", "sort": 6,
+      "cities": [
+        {"id": "zahle", "name_en": "Zahle", "name_ar": "زحلة"},
+        {"id": "chtaura", "name_en": "Chtaura", "name_ar": "شتورة"},
+        {"id": "rayak", "name_en": "Rayak", "name_ar": "رياق"},
+        {"id": "bar-elias", "name_en": "Bar Elias", "name_ar": "بر الياس"},
+        {"id": "qab-elias", "name_en": "Qab Elias", "name_ar": "قب الياس"},
+        {"id": "anjar", "name_en": "Anjar", "name_ar": "عنجر"},
+        {"id": "joub-jannine", "name_en": "Joub Jannine", "name_ar": "جب جنين"},
+        {"id": "saghbine", "name_en": "Saghbine", "name_ar": "صغبين"},
+        {"id": "rachaya", "name_en": "Rachaya", "name_ar": "راشيا"}
+      ]
+    },
+    {
+      "id": "baalbek-hermel", "name_en": "Baalbek-Hermel", "name_ar": "بعلبك - الهرمل", "sort": 7,
+      "cities": [
+        {"id": "baalbek", "name_en": "Baalbek", "name_ar": "بعلبك"},
+        {"id": "hermel", "name_en": "Hermel", "name_ar": "الهرمل"},
+        {"id": "ras-baalbek", "name_en": "Ras Baalbek", "name_ar": "رأس بعلبك"},
+        {"id": "deir-el-ahmar", "name_en": "Deir el Ahmar", "name_ar": "دير الأحمر"},
+        {"id": "laboueh", "name_en": "Laboueh", "name_ar": "اللبوة"}
+      ]
+    },
+    {
+      "id": "south", "name_en": "South", "name_ar": "الجنوب", "sort": 8,
+      "cities": [
+        {"id": "saida", "name_en": "Saida (Sidon)", "name_ar": "صيدا"},
+        {"id": "sour", "name_en": "Tyre (Sour)", "name_ar": "صور"},
+        {"id": "jezzine", "name_en": "Jezzine", "name_ar": "جزين"},
+        {"id": "ghazieh", "name_en": "Ghazieh", "name_ar": "الغازية"},
+        {"id": "maghdouche", "name_en": "Maghdouche", "name_ar": "مغدوشة"},
+        {"id": "naqoura", "name_en": "Naqoura", "name_ar": "الناقورة"},
+        {"id": "sarafand", "name_en": "Sarafand", "name_ar": "الصرفند"}
+      ]
+    },
+    {
+      "id": "nabatieh", "name_en": "Nabatieh", "name_ar": "النبطية", "sort": 9,
+      "cities": [
+        {"id": "nabatieh-city", "name_en": "Nabatieh", "name_ar": "النبطية"},
+        {"id": "marjayoun", "name_en": "Marjayoun", "name_ar": "مرجعيون"},
+        {"id": "bint-jbeil", "name_en": "Bint Jbeil", "name_ar": "بنت جبيل"},
+        {"id": "hasbaya", "name_en": "Hasbaya", "name_ar": "حاصبيا"},
+        {"id": "khiam", "name_en": "Khiam", "name_ar": "الخيام"},
+        {"id": "kfar-roummane", "name_en": "Kfar Roummane", "name_ar": "كفر رمان"}
+      ]
+    }
+  ]
+}

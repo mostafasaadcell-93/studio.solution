@@ -1,56 +1,55 @@
-# Welcome to your Expo app 👋
+# Creative Hub — build kit for Cursor
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Everything Cursor needs to build the app the right way: the rules, the money logic, the database plan, the design, and the prompts to paste one by one.
 
-## Get started
+## What's inside
 
-1. Install dependencies
+| Path | What it is |
+|---|---|
+| `PROMPTS.md` | **Start here.** 15 prompts to paste into Cursor in order, each with a "Check" list |
+| `.cursor/rules/` | Rules Cursor follows automatically on every request (stack, security, design) |
+| `docs/PRODUCT_SPEC.md` | Every business rule: booking flow, 30% deposit, 10% commission, cancellations, contact blocking |
+| `docs/PAYMENTS.md` | How money moves: Whish, escrow, ledger, payouts, refunds |
+| `docs/DATABASE.md` | Tables, security rules, server functions, scheduled jobs |
+| `docs/DESIGN_SYSTEM.md` | Exact colors, fonts, components |
+| `docs/SCREENS.md` | Every screen and route |
+| `design/screens/` | 14 mockups — open them in your browser |
+| `data/` | Lebanon's 9 governorates + 79 cities (English/Arabic), categories and preset questions |
 
-   ```bash
-   npm install
-   ```
+## Why a fresh project instead of the old Bolt code
 
-2. Start the app
+The old project had fake payments (money added from nothing), no escrow, no request/quote flow, no contact protection, and crypto payouts. Fixing it would take longer than building clean with these rules. Nothing from it is reused.
 
-   ```bash
-   npx expo start
-   ```
+**Important:** the old project's `.env` file contained filled-in keys (Supabase, Whish, Bybit, PayPal). If any of them were real, rotate them now, especially Bybit.
 
-In the output, you'll find options to open the app in a
+## How to use it
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Install **Cursor**, **Node.js (LTS)**, **Git**, and **Expo Go** on your phone.
+2. Make an empty folder `creative-hub`, copy everything from this kit into it, and open the folder in Cursor.
+3. Open `PROMPTS.md`. For each step: open a **new Agent chat**, paste the prompt, let it work, then do the Check list.
+4. When a step works, save a checkpoint: `git add -A && git commit -m "Step N"`.
+5. If something breaks, use the **Fix-it prompt** at the bottom of `PROMPTS.md`. Never skip a broken step.
+6. After steps 8, 9 and 12, run the **Review prompt**. Those steps handle money.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Until you have Whish credentials, the app uses a **mock payment page** so you can build and test everything. Step 13 switches to real Whish.
 
-## Get a fresh project
+## Accounts you'll need
 
-When you're ready, run:
+- **Supabase** (database and server). The free plan is enough to build; upgrade before launch for daily backups.
+- **Whish business/merchant account** with API access. Start this early, since approval can take time. Ask them the questions in `docs/PAYMENTS.md` §2.
+- **Expo** account (free), for building the app files.
+- **Apple Developer** (yearly fee) and **Google Play Console** (one-time fee) to publish.
 
-```bash
-npm run reset-project
-```
+## Do these in parallel with the build (not code)
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- **Legal:** the platform holds clients' money before paying creatives. Ask a Lebanese lawyer/accountant and Whish what's required for that, and have the Terms of Service and Privacy Policy reviewed.
+- **Supply first:** sign up your first 30–50 good creatives (weddings and events are the strongest start) before marketing to clients. Their real portfolio photos replace the placeholders.
+- **Name and logo:** "Creative Hub" is a working name. Check it's free in Lebanon and on the app stores before you print anything.
 
-### Other setup steps
+## Main rules (short version)
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Clients pay **30% deposit** in the app to confirm and the **70% balance** 3 days before the job. The client never pays in cash.
+- The app **holds** the money and releases it to the creative **72 hours after the job** unless there's a dispute.
+- Platform commission: **10%** (5% for returning clients), taken from the creative's share.
+- **No contact details before the deposit.** Requests and quotes are forms, text is filtered, and phone and chat unlock after payment.
+- Lebanon only, all 9 governorates, English and Arabic, USD, Whish only.
