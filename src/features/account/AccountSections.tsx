@@ -41,7 +41,6 @@ export function AccountSections() {
 
   const confirmDelete = () => {
     if (Platform.OS === 'web') {
-      // eslint-disable-next-line no-alert
       if (window.confirm(t('account.deleteConfirm'))) doDelete();
       return;
     }

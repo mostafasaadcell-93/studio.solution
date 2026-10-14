@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { QueryView, Screen } from '@/components/app/Screen';
 import { Card, Divider, EmptyState, PressableScale, ScreenHeader, Text } from '@/components/ui';
 import { useNotifications, useRefreshMarket } from '@/features/market/api';
-import { formatDateTime } from '@/lib/dates';
+import { formatDate, formatDateTime } from '@/lib/dates';
 import { formatUsd } from '@/lib/money';
 import { rpc } from '@/lib/supabase';
 import type { AppNotification } from '@/lib/types';
@@ -26,6 +26,7 @@ export function routeFor(n: Pick<AppNotification, 'data'>): Href | null {
 function params(n: AppNotification) {
   const p: Record<string, string | number> = { ...n.params };
   for (const k of ['amount', 'price', 'refund']) if (p[k] !== undefined) p[k] = formatUsd(p[k]);
+  if (typeof p.due === 'string') p.due = formatDate(p.due);
   return p;
 }
 

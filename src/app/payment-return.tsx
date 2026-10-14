@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { CircleCheck, CircleX } from 'lucide-react-native';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Animated, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -24,7 +24,7 @@ export default function PaymentReturn() {
   const refresh = useRefreshMarket();
   const [timedOut, setTimedOut] = useState(false);
   const [scale] = useState(() => new Animated.Value(0.6));
-  const started = useRef(Date.now());
+  const [started] = useState(() => Date.now());
 
   const q = useQuery({
     queryKey: ['payment-return', paymentId],
@@ -43,7 +43,7 @@ export default function PaymentReturn() {
       .channel(`pay-${paymentId}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'payments', filter: `id=eq.${paymentId}` }, () => q.refetch())
       .subscribe();
-    const timer = setInterval(() => Date.now() - started.current > 60_000 && setTimedOut(true), 5000);
+    const timer = setInterval(() => Date.now() - started > 60_000 && setTimedOut(true), 5000);
     return () => {
       supabase.removeChannel(ch);
       clearInterval(timer);
