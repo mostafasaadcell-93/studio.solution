@@ -380,22 +380,22 @@ begin
   if not found then perform public.fail('NOT_A_CREATIVE'); end if;
   if c.verification_status = 'approved' then return jsonb_build_object('ok', true, 'missing', '[]'::jsonb); end if;
 
-  if length(trim(c.headline)) < 3 then v_missing := v_missing || 'headline'; end if;
-  if length(trim(c.bio)) < 20 then v_missing := v_missing || 'bio'; end if;
-  if not exists (select 1 from public.creative_categories where creative_id = v_uid) then v_missing := v_missing || 'categories'; end if;
-  if c.base_city_id is null then v_missing := v_missing || 'base_city'; end if;
-  if coalesce(array_length(c.service_governorate_ids, 1), 0) = 0 then v_missing := v_missing || 'service_areas'; end if;
-  if (select count(*) from public.portfolio_items where creative_id = v_uid) < 6 then v_missing := v_missing || 'portfolio'; end if;
+  if length(trim(c.headline)) < 3 then v_missing := v_missing || 'headline'::text; end if;
+  if length(trim(c.bio)) < 20 then v_missing := v_missing || 'bio'::text; end if;
+  if not exists (select 1 from public.creative_categories where creative_id = v_uid) then v_missing := v_missing || 'categories'::text; end if;
+  if c.base_city_id is null then v_missing := v_missing || 'base_city'::text; end if;
+  if coalesce(array_length(c.service_governorate_ids, 1), 0) = 0 then v_missing := v_missing || 'service_areas'::text; end if;
+  if (select count(*) from public.portfolio_items where creative_id = v_uid) < 6 then v_missing := v_missing || 'portfolio'::text; end if;
   for v_cat in select category_id from public.creative_categories where creative_id = v_uid loop
     if not exists (select 1 from public.packages where creative_id = v_uid and category_id = v_cat.category_id and is_active) then
-      v_missing := v_missing || ('package:' || v_cat.category_id);
+      v_missing := v_missing || ('package:' || v_cat.category_id)::text;
     end if;
   end loop;
   if not exists (select 1 from public.private_contacts where user_id = v_uid and whish_phone_e164 is not null) then
-    v_missing := v_missing || 'whish_phone';
+    v_missing := v_missing || 'whish_phone'::text;
   end if;
   if (select count(distinct kind) from public.verification_documents where creative_id = v_uid) < 3 then
-    v_missing := v_missing || 'documents';
+    v_missing := v_missing || 'documents'::text;
   end if;
 
   if array_length(v_missing, 1) > 0 then
