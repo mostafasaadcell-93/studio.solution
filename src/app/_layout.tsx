@@ -19,6 +19,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@/components/ui';
+import { AuthProvider } from '@/features/auth/AuthProvider';
 import { initLanguage } from '@/i18n';
 import { colors } from '@/theme/tokens';
 
@@ -59,7 +60,11 @@ export default function RootLayout() {
           <BottomSheetModalProvider>
             <ToastProvider>
               <StatusBar style="dark" />
-              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }} />
+              <AuthProvider>
+                <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
+                  <Stack.Screen name="location-picker" options={{ presentation: 'modal' }} />
+                </Stack>
+              </AuthProvider>
             </ToastProvider>
           </BottomSheetModalProvider>
         </QueryClientProvider>

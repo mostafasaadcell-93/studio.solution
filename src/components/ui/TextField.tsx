@@ -103,7 +103,7 @@ export const TextField = forwardRef<TextInput, FieldProps>(function TextField(
 type SearchProps = Omit<TextInputProps, 'style'> & { onClear?: () => void };
 
 /** 52px search field with icon and clear button. */
-export function SearchField({ value, onClear, ...rest }: SearchProps) {
+export const SearchField = forwardRef<TextInput, SearchProps>(function SearchField({ value, onClear, ...rest }, ref) {
   const { isArabic } = useLanguage();
   const { t } = useTranslation();
   const [focused, setFocused] = useState(false);
@@ -123,6 +123,7 @@ export function SearchField({ value, onClear, ...rest }: SearchProps) {
     >
       <Search size={19} color={colors.ink2} strokeWidth={1.8} />
       <TextInput
+        ref={ref}
         {...rest}
         value={value}
         onFocus={() => setFocused(true)}
@@ -145,7 +146,7 @@ export function SearchField({ value, onClear, ...rest }: SearchProps) {
       ) : null}
     </View>
   );
-}
+});
 
 type SelectProps = {
   label: string;
