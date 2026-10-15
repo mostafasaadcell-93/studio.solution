@@ -50,28 +50,36 @@ export function Table<T>({ columns, rows, keyOf, onRowPress, empty }: { columns:
       {rows.length === 0 ? (
         <Text variant="body" color="ink3" style={{ padding: 20 }}>{empty ?? t('admin.empty')}</Text>
       ) : (
-        rows.map((r, i) => (
-          <Pressable
-            key={keyOf(r)}
-            disabled={!onRowPress}
-            onPress={() => onRowPress?.(r)}
-            style={(state) => ({
-              flexDirection: 'row',
-              alignItems: 'center',
-              paddingHorizontal: 20,
-              paddingVertical: 12,
-              borderTopWidth: i ? 1 : 0,
-              borderColor: colors.lineSoft,
-              backgroundColor: ((state as { hovered?: boolean }).hovered || state.pressed) && onRowPress ? colors.surfaceTint : colors.surface,
-            })}
-          >
-            {columns.map((c) => (
-              <View key={c.key} style={{ flex: c.flex ?? 1, width: c.width, paddingEnd: 8 }}>
-                {c.render(r)}
-              </View>
-            ))}
-          </Pressable>
-        ))
+        rows.map((r, i) => {
+          const rowStyle = {
+            flexDirection: 'row' as const,
+            alignItems: 'center' as const,
+            paddingHorizontal: 20,
+            paddingVertical: 12,
+            borderTopWidth: i ? 1 : 0,
+            borderColor: colors.lineSoft,
+          };
+          const cells = columns.map((c) => (
+            <View key={c.key} style={{ flex: c.flex ?? 1, width: c.width, paddingEnd: 8 }}>
+              {c.render(r)}
+            </View>
+          ));
+          // Only clickable rows are Pressable; a disabled Pressable would mark its buttons disabled too.
+          return onRowPress ? (
+            <Pressable
+              key={keyOf(r)}
+              accessibilityRole="link"
+              onPress={() => onRowPress(r)}
+              style={(state) => [rowStyle, { backgroundColor: (state as { hovered?: boolean }).hovered || state.pressed ? colors.surfaceTint : colors.surface }]}
+            >
+              {cells}
+            </Pressable>
+          ) : (
+            <View key={keyOf(r)} style={[rowStyle, { backgroundColor: colors.surface }]}>
+              {cells}
+            </View>
+          );
+        })
       )}
     </View>
   );

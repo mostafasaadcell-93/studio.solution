@@ -7,6 +7,8 @@ import i18n from '@/i18n';
 export const TZ = 'Asia/Beirut';
 
 const locale = () => (i18n.language === 'ar' ? 'ar-LB' : 'en-GB');
+// Times use en-US so English shows "4:00 PM" (12-hour, capital AM/PM) as in the mockups.
+const timeLocale = () => (i18n.language === 'ar' ? 'ar-LB' : 'en-US');
 
 /** Today's date in Beirut as 'YYYY-MM-DD'. */
 export function todayBeirut(): string {
@@ -37,19 +39,19 @@ export function formatTime(t: string | null | undefined): string {
   if (!t) return '';
   const [h, m] = t.split(':').map(Number);
   const d = new Date(Date.UTC(2000, 0, 1, h, m));
-  return new Intl.DateTimeFormat(`${locale()}-u-nu-latn`, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' }).format(d);
+  return new Intl.DateTimeFormat(`${timeLocale()}-u-nu-latn`, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'UTC' }).format(d);
 }
 
 /** A timestamp → "3 Oct, 4:20 PM" in Beirut. */
 export function formatDateTime(ts: string | null | undefined): string {
   if (!ts) return '';
-  return new Intl.DateTimeFormat(`${locale()}-u-nu-latn`, {
-    day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: TZ,
-  }).format(parseISO(ts));
+  const d = parseISO(ts);
+  const day = new Intl.DateTimeFormat(`${locale()}-u-nu-latn`, { day: 'numeric', month: 'short', timeZone: TZ }).format(d);
+  return `${day}, ${formatClock(ts)}`;
 }
 
 export function formatClock(ts: string): string {
-  return new Intl.DateTimeFormat(`${locale()}-u-nu-latn`, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: TZ }).format(parseISO(ts));
+  return new Intl.DateTimeFormat(`${timeLocale()}-u-nu-latn`, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: TZ }).format(parseISO(ts));
 }
 
 /** Calendar days from today (Beirut) to a job date; negative if past. */

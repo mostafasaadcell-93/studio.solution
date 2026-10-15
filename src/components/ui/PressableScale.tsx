@@ -9,10 +9,11 @@ export type PressableScaleProps = Omit<PressableProps, 'style'> & {
 };
 
 /** Every tappable thing: scale 0.98 + opacity 0.9 while pressed (DESIGN_SYSTEM §6). */
-export function PressableScale({ style, hapticOnPress, onPress, disabled, ...rest }: PressableScaleProps) {
+export function PressableScale({ style, hapticOnPress, onPress, disabled, accessibilityRole, ...rest }: PressableScaleProps) {
   return (
     <Pressable
       {...rest}
+      accessibilityRole={accessibilityRole ?? 'button'}
       disabled={disabled}
       onPress={(e) => {
         if (hapticOnPress) haptic('light');

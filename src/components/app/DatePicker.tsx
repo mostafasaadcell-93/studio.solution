@@ -49,11 +49,11 @@ export function MonthGrid({ month, onMonthChange, selected, onSelect, minDate, m
   return (
     <View style={{ gap: 10 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <PressableScale accessibilityLabel={t('calendar.prevMonth')} onPress={() => shift(-1)} disabled={!canGoBack} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: canGoBack ? 1 : 0.3 }}>
+        <PressableScale accessibilityRole="button" accessibilityLabel={t('calendar.prevMonth')} onPress={() => shift(-1)} disabled={!canGoBack} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: canGoBack ? 1 : 0.3 }}>
           <DirectionalIcon icon={ChevronLeft} />
         </PressableScale>
         <Text variant="heading">{title}</Text>
-        <PressableScale accessibilityLabel={t('calendar.nextMonth')} onPress={() => shift(1)} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+        <PressableScale accessibilityRole="button" accessibilityLabel={t('calendar.nextMonth')} onPress={() => shift(1)} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
           <DirectionalIcon icon={ChevronRight} />
         </PressableScale>
       </View>
