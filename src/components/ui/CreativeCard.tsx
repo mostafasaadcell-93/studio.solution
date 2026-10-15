@@ -110,7 +110,7 @@ export function CreativeCard({ creative: c, onPress, onToggleSave }: CardProps) 
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <RatingLine rating={c.rating} count={c.reviewCount} />
-          {c.jobsDone !== undefined ? <Text variant="caption" color="ink2">{`· ${c.jobsDone} jobs`}</Text> : null}
+          {c.jobsDone !== undefined ? <Text variant="caption" color="ink2">{`· ${t('explore.jobs', { count: c.jobsDone })}`}</Text> : null}
           {c.replyTime ? <Text variant="caption" color="ink2">{`· ${c.replyTime}`}</Text> : null}
         </View>
         {c.badges?.length ? (

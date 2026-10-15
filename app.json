@@ -9,7 +9,10 @@
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.creativehub.app",
-      "supportsTablet": false
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -40,6 +43,25 @@
         "expo-localization",
         {
           "supportsRTL": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#D9822B"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Creative Hub uses your photos for your portfolio, profile picture and chat.",
+          "cameraPermission": "Creative Hub uses the camera for identity verification and photos in chat."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Creative Hub uses your location to show creatives near you."
         }
       ]
     ],

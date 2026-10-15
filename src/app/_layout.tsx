@@ -20,6 +20,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ToastProvider } from '@/components/ui';
 import { AuthProvider } from '@/features/auth/AuthProvider';
+import { PushManager } from '@/features/push/PushManager';
 import { initLanguage } from '@/i18n';
 import { colors } from '@/theme/tokens';
 
@@ -61,6 +62,7 @@ export default function RootLayout() {
             <ToastProvider>
               <StatusBar style="dark" />
               <AuthProvider>
+                <PushManager />
                 <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
                   <Stack.Screen name="location-picker" options={{ presentation: 'modal' }} />
                 </Stack>

@@ -420,7 +420,13 @@
     "countOnDate_one": "{{count}} مبدع متاح في {{date}}",
     "countOnDate_two": "{{count}} مبدع متاح في {{date}}",
     "countOnDate_few": "{{count}} مبدع متاح في {{date}}",
-    "countOnDate_many": "{{count}} مبدع متاح في {{date}}"
+    "countOnDate_many": "{{count}} مبدع متاح في {{date}}",
+    "jobs_one": "{{count}} عمل",
+    "jobs_other": "{{count}} عمل",
+    "jobs_zero": "{{count}} عمل",
+    "jobs_two": "{{count}} عمل",
+    "jobs_few": "{{count}} أعمال",
+    "jobs_many": "{{count}} عملًا"
   },
   "profile": {
     "share": "مشاركة",
@@ -961,6 +967,10 @@
     "admin_new_payout": {
       "title": "طلب سحب",
       "body": "{{amount}}"
+    },
+    "new_message": {
+      "title": "رسالة جديدة من {{name}}",
+      "body": "الحجز {{code}}. افتح الدردشة للرد."
     }
   },
   "account": {

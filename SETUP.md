@@ -1,0 +1,163 @@
+# Creative Hub — setup guide (Windows)
+
+Everything is built: the app (client + creative), the web admin panel, the database with all
+money rules, and test payments. This guide takes you from the zip to the app running on your phone.
+Real Whish payments come later (section 6).
+
+Time needed: about 45 minutes the first time.
+
+---
+
+## 1. Install the tools (once)
+
+1. **Node.js LTS**: https://nodejs.org → download "LTS" → install with defaults.
+2. **Git**: https://git-scm.com → install with defaults.
+3. **Supabase CLI**: nothing to install globally. We run it with `npx supabase …` from the project folder
+   (`npm install` in step 3 adds it).
+4. **Expo Go** on your phone (App Store / Play Store).
+
+## 2. Create the Supabase project
+
+1. Go to https://supabase.com → sign up → **New project**.
+   - Name: `creative-hub` · Region: **Frankfurt (eu-central-1)** · Save the database password somewhere safe.
+2. Wait ~2 minutes for it to start.
+3. **Project Settings → API**: copy the **Project URL** and the **anon public** key.
+   Also copy the **service_role** key (secret: only for your computer, never in the app).
+4. For testing, turn off email confirmation so sign-up logs you in immediately:
+   **Authentication → Sign In / Providers → Email → turn off "Confirm email"**. (Turn it back on before launch.)
+5. **Database → Extensions**: enable **pg_cron** and **pg_net**.
+
+## 3. Set up the project on your computer
+
+Unzip `creative-hub`, open PowerShell **inside that folder** (Shift + right-click → "Open PowerShell window here"), then:
+
+```
+npm install
+copy .env.example .env
+notepad .env
+```
+Paste your **Project URL** and **anon key**, save, close.
+
+Create `.env.local` the same way with one line:
+```
+SUPABASE_SERVICE_ROLE_KEY=paste-the-service-role-key
+```
+(Keep `EXPO_PUBLIC_SUPABASE_URL` in `.env`: the seed script reads both files.)
+
+## 4. Put the database on Supabase
+
+```
+npx supabase login
+npx supabase link --project-ref YOUR-PROJECT-REF
+npx supabase db push
+```
+`YOUR-PROJECT-REF` is the part of the URL before `.supabase.co`.
+`db push` creates every table, rule, function and storage bucket (11 migrations).
+
+Then set the server secrets and deploy the functions:
+```
+npx supabase secrets set PAYMENT_PROVIDER=mock CRON_SECRET=pick-a-long-random-string
+npx supabase functions deploy payments-create
+npx supabase functions deploy payments-webhook --no-verify-jwt
+npx supabase functions deploy payments-reconcile --no-verify-jwt
+npx supabase functions deploy send-push --no-verify-jwt
+```
+
+**Make yourself admin + add demo data:**
+```
+npm run seed:demo
+```
+This creates 12 approved demo creatives with photos and packages, 2 demo clients, and an admin.
+Password for all: `demo-pass-123`.
+- Admin: `admin@demo.creativehub.app`
+- Clients: `client1@demo.creativehub.app`, `client2@demo.creativehub.app`
+- Creatives: `creative1@demo.creativehub.app` … `creative12@demo.creativehub.app`
+
+To make **your own** account an admin, run this in Supabase → SQL Editor (put your email):
+```sql
+update public.profiles set is_admin = true
+where id = (select id from auth.users where email = 'you@example.com');
+```
+Remove the demo data any time with `npm run seed:delete`.
+
+## 5. Run the app
+
+```
+npx expo start
+```
+- **Phone**: scan the QR code with Expo Go (Android) or the Camera app (iPhone). Phone and PC must be on the same Wi-Fi.
+- **Browser**: press `w`. The **admin panel** is at `http://localhost:8081/admin` (log in as the admin first).
+
+### Test the whole flow (two devices or phone + browser)
+1. Browser: log in as `client1@demo...` → Explore → Karim Haddad → **Request a quote** → fill → Send.
+2. Phone: log in as `creative1@demo...` → Today → **Send quote**.
+3. Browser: Bookings → **Review quote** → **Pay deposit** → test page → **Simulate successful payment**.
+   Phone numbers and chat unlock. Chat both ways.
+4. Pay the balance the same way.
+5. Admin (browser, `/admin` → Bookings → open the booking): **Move dates back** (enter the days until the job + 1),
+   then **Run scheduled jobs now**. This simulates the event having happened.
+6. Client: open the booking → **Confirm job done** → leave a review.
+7. Creative: Wallet → **Withdraw to Whish**. Admin: Overview → **Mark as sent** with any reference.
+
+### Scheduled jobs
+The migrations schedule the jobs (expiries, reminders, auto-confirm, unpaid balances) with pg_cron.
+Check in Supabase → **Integrations → Cron**. If the list is empty, pg_cron wasn't enabled before
+`db push`: enable it and run `npx supabase db push` again (or run the `do $$ … cron.schedule …` block at the
+end of `supabase/migrations/20261007000900_wallet_admin_search.sql` in the SQL editor).
+
+### Push notifications
+Push needs a real build (not Expo Go):
+```
+npm install -g eas-cli
+eas login
+eas init          (adds the projectId the app needs)
+eas build --profile development --platform android
+```
+Then in Supabase: **Database → Webhooks → Create**: table `notifications`, event **Insert**,
+type **Supabase Edge Function** → `send-push`, add HTTP header `x-cron-secret` = your CRON_SECRET.
+After `npm run push:strings`, redeploy `send-push` whenever you change notification texts.
+
+## 6. Real Whish payments (later)
+
+1. Open a Whish merchant account and ask the questions in `docs/PAYMENTS.md` §2.
+2. Finish `supabase/functions/_shared/payments/whish.ts` with their API docs (the TODOs mark every spot).
+3. ```
+   npx supabase secrets set PAYMENT_PROVIDER=whish WHISH_API_URL=... WHISH_CHANNEL=... WHISH_SECRET=... WHISH_WEBSITE_URL=...
+   npx supabase functions deploy payments-create
+   npx supabase functions deploy payments-webhook --no-verify-jwt
+   ```
+4. In the admin panel → Settings: **Payment provider = whish**, **Allow test payments = false**.
+5. Reconcile lost callbacks every 5 minutes. Run once in the SQL editor:
+   ```sql
+   select cron.schedule('reconcile_payments', '*/5 * * * *', $$
+     select net.http_post(
+       url := 'https://YOUR-PROJECT.supabase.co/functions/v1/payments-reconcile',
+       headers := jsonb_build_object('x-cron-secret', 'YOUR_CRON_SECRET')
+     ) $$);
+   ```
+
+## 7. Before launch (checklist)
+
+- [ ] Lawyer reviews the Terms/Privacy drafts (`src/features/legal/content.ts`) and the escrow model.
+- [ ] Supabase **Pro** plan (daily backups). Email confirmation **on**. Custom SMTP for emails.
+- [ ] `allow_mock_payments = false`, `payment_provider = whish`, real $1 test payment done.
+- [ ] Run `npm run seed:delete` to remove demo users.
+- [ ] App icon + splash (`assets/images/`), store screenshots, store texts in English and Arabic.
+- [ ] `eas build --profile production` for iOS and Android, then `eas submit`.
+- [ ] Support email in the legal texts.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npx expo start` | Run the app |
+| `npm run typecheck` / `npm run lint` | Check the code |
+| `npm test` | Contact-filter tests (TypeScript) |
+| `npm run test:db` | Database money tests (needs a local Postgres; see `supabase/tests/run.sh`) |
+| `npm run seed:demo` / `npm run seed:delete` | Add / remove demo data |
+| `npm run push:strings` | Copy notification texts to the push function |
+| `npm run db:types` | Regenerate database types after schema changes |
+
+## If something breaks
+Use the **Fix-it prompt** at the bottom of `PROMPTS.md` (in Cursor or with me): what you did,
+what you expected, what happened + the error text or a screenshot.

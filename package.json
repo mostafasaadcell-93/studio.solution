@@ -59,7 +59,8 @@
     "eslint": "^9.0.0",
     "eslint-config-expo": "~57.0.2",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.3"
+    "vitest": "^5.0.3",
+    "supabase": "^2.121.0"
   },
   "scripts": {
     "start": "expo start",
@@ -69,7 +70,12 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:db": "bash supabase/tests/run.sh"
+    "test:db": "bash supabase/tests/run.sh",
+    "push:strings": "node scripts/build-push-strings.mjs",
+    "db:types": "npx supabase gen types typescript --linked > src/lib/database.types.ts",
+    "seed:demo": "node scripts/seed-demo.mjs",
+    "seed:delete": "node scripts/seed-demo.mjs --delete",
+    "build:reference": "node scripts/build-reference-migration.mjs"
   },
   "private": true
 }
