@@ -173,7 +173,8 @@
     "INVALID_TEXT": "اكتب بين 10 و1,000 حرف.",
     "NOT_PAID_IN_FULL": "الحجز غير مدفوع بالكامل بعد.",
     "INVALID_VALUE": "هذه القيمة غير مسموحة.",
-    "DEV_ONLY": "متاح في وضع الاختبار فقط."
+    "DEV_ONLY": "متاح في وضع الاختبار فقط.",
+    "ALREADY_REPLIED": "لقد رددت على هذا التقييم من قبل."
   },
   "contact": {
     "blocked": "لا يمكن مشاركة معلومات التواصل قبل الحجز. تُفتح تلقائيًا بعد دفع العربون.",
@@ -342,7 +343,8 @@
     "approvedBody": "يظهر ملفك الآن في البحث. لنبدأ بأول حجز.",
     "rejectedTitle": "يحتاج ملفك إلى تعديلات",
     "checkStatus": "تحقّق من الحالة",
-    "editProfile": "تعديل الملف"
+    "editProfile": "تعديل الملف",
+    "makeCover": "اجعلها صورة الغلاف"
   },
   "workMode": {
     "on_site": "ميداني",
@@ -765,7 +767,19 @@
     "stars_one": "{{count}} نجوم",
     "stars_two": "{{count}} نجوم",
     "stars_few": "{{count}} نجوم",
-    "stars_many": "{{count}} نجوم"
+    "stars_many": "{{count}} نجوم",
+    "reply": "ردّ",
+    "replyTitle": "الردّ على {{name}}",
+    "replyHelper": "علني. يظهر تحت التقييم. يمكنك الردّ مرة واحدة.",
+    "replySend": "نشر الردّ",
+    "replySent": "تم نشر الردّ",
+    "yourReviews": "تقييمات عملك",
+    "awaitingReply_zero": "لا تقييمات بانتظار ردّك",
+    "awaitingReply_one": "تقييم واحد بانتظار ردّك",
+    "awaitingReply_two": "تقييمان بانتظار ردّك",
+    "awaitingReply_few": "{{count}} تقييمات بانتظار ردّك",
+    "awaitingReply_many": "{{count}} تقييمًا بانتظار ردّك",
+    "awaitingReply_other": "{{count}} تقييم بانتظار ردّك"
   },
   "chat": {
     "placeholder": "راسل {{name}}…",
@@ -993,7 +1007,8 @@
     "strikes_one": "لديك {{count}} إنذار",
     "strikes_two": "لديك {{count}} إنذار",
     "strikes_few": "لديك {{count}} إنذار",
-    "strikes_many": "لديك {{count}} إنذار"
+    "strikes_many": "لديك {{count}} إنذار",
+    "myReviews": "تقييماتي"
   },
   "legal": {
     "draft": "نص مبدئي: يجب أن يراجعه محامٍ قبل الإطلاق."
@@ -1339,5 +1354,9 @@
     "strikesN_two": "{{count}} إنذار",
     "strikesN_few": "{{count}} إنذار",
     "strikesN_many": "{{count}} إنذار"
+  },
+  "badges": {
+    "topRated": "الأعلى تقييمًا",
+    "fastReply": "ردّ سريع"
   }
 }

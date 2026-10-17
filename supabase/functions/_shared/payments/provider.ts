@@ -5,7 +5,8 @@ export interface PaymentProvider {
   name: 'whish' | 'mock';
   /** Create a hosted payment and return where to send the user. */
   createPayment(input: {
-    paymentId: string; // our payments.id — used as the merchant reference
+    paymentId: string; // our payments.id
+    externalNo: number; // payments.external_no — numeric merchant reference (Whish needs an integer)
     amountUsd: string; // "360.00"
     description: string; // "Creative Hub deposit CH-2481"
     successUrl: string; // deep link back into the app

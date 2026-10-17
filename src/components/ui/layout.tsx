@@ -22,17 +22,21 @@ type IconButtonProps = {
   /** Ink filled variant (e.g. filters button). */
   filled?: boolean;
   size?: number;
+  disabled?: boolean;
 };
 
-export function IconButton({ icon, onPress, accessibilityLabel, directional, filled, size = 44 }: IconButtonProps) {
+export function IconButton({ icon, onPress, accessibilityLabel, directional, filled, size = 44, disabled }: IconButtonProps) {
   const color = filled ? colors.surface : colors.ink;
   const Icon = icon;
   return (
     <PressableScale
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
+      accessibilityState={disabled ? { disabled: true } : undefined}
+      disabled={disabled}
       onPress={onPress}
       style={{
+        opacity: disabled ? 0.35 : 1,
         width: size,
         height: size,
         borderRadius: filled ? 14 : size / 2,

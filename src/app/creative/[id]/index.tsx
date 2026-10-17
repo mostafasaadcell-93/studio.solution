@@ -1,6 +1,7 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ChevronLeft, Flag, Heart, MapPin, Share2, Star } from 'lucide-react-native';
+import { ChevronLeft, Flag, Heart, MapPin, Share2, Star, Zap } from 'lucide-react-native';
+import { useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { ScrollView, Share, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -12,13 +13,16 @@ import {
   Avatar, BottomBar, Button, Card, Chip, Divider, IconButton, Notice, PressableScale, Segmented, Sheet, Text, TextField, VerifiedBadge, useToast,
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { ContactSafeTextField, useContactFilter } from '@/components/app/ContactSafeTextField';
+import { badgeLabels } from '@/features/market/badges';
 import { useCreativePublic, useFavorites, usePeople, useToggleFavorite, type CreativePublic } from '@/features/market/api';
 import { useReference } from '@/features/reference/hooks';
 import { formatDate } from '@/lib/dates';
 import { errorMessage } from '@/lib/errors';
 import { formatUsd } from '@/lib/money';
 import { publicUrl } from '@/lib/storage';
-import { supabase } from '@/lib/supabase';
+import { rpc, supabase } from '@/lib/supabase';
+import type { Review } from '@/lib/types';
 import { colors, radius } from '@/theme/tokens';
 
 type Tab = 'portfolio' | 'packages' | 'reviews' | 'about';
@@ -26,14 +30,14 @@ type Tab = 'portfolio' | 'packages' | 'reviews' | 'about';
 /** 05-creative-profile */
 export default function CreativeProfileScreen() {
   const { t } = useTranslation();
-  const { id, date, event } = useLocalSearchParams<{ id: string; date?: string; event?: string }>();
+  const { id, date, event, tab: startTab } = useLocalSearchParams<{ id: string; date?: string; event?: string; tab?: string }>();
   const { profile, userId } = useAuth();
   const q = useCreativePublic(id);
   const ref = useReference();
   const favs = useFavorites().data;
   const toggleFav = useToggleFavorite();
   const insets = useSafeAreaInsets();
-  const [tab, setTab] = useState<Tab>('portfolio');
+  const [tab, setTab] = useState<Tab>(() => (['portfolio', 'packages', 'reviews', 'about'].includes(startTab ?? '') ? (startTab as Tab) : 'portfolio'));
 
   if (q.isLoading) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.paper, padding: 20 }}><LoadingState /></SafeAreaView>;
   if (q.error || !q.data) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.paper }}><ErrorState error={q.error} onRetry={() => q.refetch()} /></SafeAreaView>;
@@ -103,6 +107,17 @@ export default function CreativeProfileScreen() {
             ) : null}
           </View>
 
+          {badgeLabels(p, t).length ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {badgeLabels(p, t).map((b) => (
+                <View key={b.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.successSoft, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6 }}>
+                  {b.key === 'topRated' ? <Star size={13} color={colors.success} fill={colors.success} /> : <Zap size={13} color={colors.success} fill={colors.success} />}
+                  <Text variant="captionStrong" color="success">{b.label}</Text>
+                </View>
+              ))}
+            </View>
+          ) : null}
+
           {p.verification_status !== 'approved' ? <Notice tone="warning" title={t('profile.notVisibleYet')} /> : null}
 
           <Segmented
@@ -118,7 +133,7 @@ export default function CreativeProfileScreen() {
 
           {tab === 'portfolio' ? <PortfolioTab c={c} /> : null}
           {tab === 'packages' ? <PackagesTab c={c} /> : null}
-          {tab === 'reviews' ? <ReviewsTab c={c} /> : null}
+          {tab === 'reviews' ? <ReviewsTab c={c} canReply={isMe} /> : null}
           {tab === 'about' ? <AboutTab c={c} canReport={!isMe && !!userId} /> : null}
 
           {isClient ? <LockNotice /> : null}
@@ -196,13 +211,17 @@ function PackagesTab({ c }: { c: CreativePublic }) {
   );
 }
 
-function ReviewsTab({ c }: { c: CreativePublic }) {
+function ReviewsTab({ c, canReply }: { c: CreativePublic; canReply: boolean }) {
   const { t } = useTranslation();
   const people = usePeople(c.reviews.map((r) => r.client_id));
+  const sheet = useRef<BottomSheetModal>(null);
+  const [replyTo, setReplyTo] = useState<Review | null>(null);
   if (!c.reviews.length) return <Text variant="body" color="ink2">{t('profile.noReviews')}</Text>;
+  const waiting = canReply ? c.reviews.filter((r) => !r.creative_reply).length : 0;
   return (
     <View style={{ gap: 10 }}>
       <Rating avg={c.profile.rating_avg} count={c.profile.rating_count} size={16} />
+      {waiting ? <Notice tone="info" title={t('review.awaitingReply', { count: waiting })} /> : null}
       {c.reviews.map((r) => {
         const who = people.get(r.client_id)?.display_name ?? t('profile.client');
         return (
@@ -213,7 +232,7 @@ function ReviewsTab({ c }: { c: CreativePublic }) {
                 <Text variant="bodyStrong">{who}</Text>
                 <Text variant="caption" color="ink3">{formatDate(r.created_at.slice(0, 10), { weekday: false, year: true })}</Text>
               </View>
-              <View style={{ flexDirection: 'row' }}>
+              <View style={{ flexDirection: 'row' }} accessible accessibilityLabel={t('review.stars', { count: r.rating })}>
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} size={14} color={colors.star} fill={i < r.rating ? colors.star : 'transparent'} />
                 ))}
@@ -227,10 +246,50 @@ function ReviewsTab({ c }: { c: CreativePublic }) {
                 <Text variant="caption" color="ink2">{r.creative_reply}</Text>
               </View>
             ) : null}
-            <Text variant="captionStrong" color="success">{t('review.bookedHere')}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+              <Text variant="captionStrong" color="success">{t('review.bookedHere')}</Text>
+              {canReply && !r.creative_reply ? (
+                <Button label={t('review.reply')} variant="secondary" size="sm" onPress={() => { setReplyTo(r); sheet.current?.present(); }} />
+              ) : null}
+            </View>
           </Card>
         );
       })}
+      {canReply ? (
+        <Sheet ref={sheet} title={t('review.replyTitle', { name: replyTo ? (people.get(replyTo.client_id)?.display_name ?? t('profile.client')) : '' })}>
+          {replyTo ? <ReplyForm key={replyTo.id} review={replyTo} creativeId={c.id} onDone={() => sheet.current?.dismiss()} /> : null}
+        </Sheet>
+      ) : null}
+    </View>
+  );
+}
+
+function ReplyForm({ review, creativeId, onDone }: { review: Review; creativeId: string; onDone: () => void }) {
+  const { t } = useTranslation();
+  const toast = useToast();
+  const qc = useQueryClient();
+  const [text, setText] = useState('');
+  const [sending, setSending] = useState(false);
+  const { blocked } = useContactFilter(text);
+  const send = async () => {
+    setSending(true);
+    try {
+      const res = await rpc<{ ok: boolean; error?: string }>('reply_review', { p_review: review.id, p_reply: text.trim() });
+      if (!res.ok) throw new Error(res.error ?? 'GENERIC');
+      await qc.invalidateQueries({ queryKey: ['creative', creativeId] });
+      toast.show(t('review.replySent'));
+      onDone();
+    } catch (e) {
+      toast.show(errorMessage(e, t));
+    } finally {
+      setSending(false);
+    }
+  };
+  return (
+    <View style={{ gap: 12 }}>
+      {review.body ? <Text variant="caption" color="ink2" numberOfLines={3}>{`“${review.body}”`}</Text> : null}
+      <ContactSafeTextField label={t('review.reply')} value={text} onChangeText={setText} multiline maxLength={500} helper={t('review.replyHelper')} />
+      <Button label={t('review.replySend')} fullWidth loading={sending} disabled={blocked || text.trim().length < 2} onPress={send} />
     </View>
   );
 }

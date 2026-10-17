@@ -3,6 +3,7 @@
 import { z } from 'npm:zod@3';
 
 import { getProvider } from '../_shared/payments/provider.ts';
+import { bounceUrl, isAllowedReturnUrl } from '../_shared/returnUrl.ts';
 import { admin, caller, cors, json } from '../_shared/supabase.ts';
 
 const Body = z.object({ paymentId: z.string().uuid(), returnUrl: z.string().min(5).max(500) });
@@ -15,6 +16,7 @@ Deno.serve(async (req) => {
     const parsed = Body.safeParse(await req.json());
     if (!parsed.success) return json({ error: 'INVALID_INPUT' }, 400);
     const { paymentId, returnUrl } = parsed.data;
+    if (!isAllowedReturnUrl(returnUrl)) return json({ error: 'INVALID_INPUT' }, 400);
 
     const db = admin();
     const { data: pay } = await db.from('payments').select('*, bookings(client_id, code)').eq('id', paymentId).single();
@@ -25,10 +27,11 @@ Deno.serve(async (req) => {
     const callbackUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/payments-webhook`;
     const { redirectUrl, providerRef } = await provider.createPayment({
       paymentId,
+      externalNo: Number(pay.external_no),
       amountUsd: Number(pay.amount_usd).toFixed(2),
       description: `Creative Hub ${pay.kind} ${pay.bookings.code}`,
-      successUrl: returnUrl,
-      failureUrl: returnUrl,
+      successUrl: bounceUrl(returnUrl),
+      failureUrl: bounceUrl(returnUrl),
       callbackUrl,
     });
     await db.from('payments').update({ provider_ref: providerRef }).eq('id', paymentId);

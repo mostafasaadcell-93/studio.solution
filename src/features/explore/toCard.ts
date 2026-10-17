@@ -2,6 +2,7 @@ import type { TFunction } from 'i18next';
 
 import { photoSource, replyTimeLabel } from '@/components/app/bits';
 import type { CreativeSummary } from '@/components/ui';
+import { badgeLabels } from '@/features/market/badges';
 import { publicUrl } from '@/lib/storage';
 import type { SearchResult } from '@/lib/types';
 
@@ -13,6 +14,8 @@ export function toCard(r: SearchResult, ref: Ref, t: TFunction, opts: { saved?: 
   if (opts.date) badges.push({ label: t('explore.freeOnDate'), tone: 'success' });
   if (opts.governorate && !r.serves_area && r.travels) badges.push({ label: t('explore.travelsTo', { place: ref.governorateName(opts.governorate) }), tone: 'sand' });
   else if (r.travels && !opts.governorate) badges.push({ label: t('explore.travels'), tone: 'sand' });
+  // Earned badges first, then context (the card shows at most 2).
+  badges.unshift(...badgeLabels(r, t).map((b) => ({ label: b.label, tone: 'success' as const })));
   return {
     id: r.id,
     name: r.full_name,

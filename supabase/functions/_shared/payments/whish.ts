@@ -1,14 +1,17 @@
-// Whish Pay provider. SKELETON — finish it with the API documentation Whish gives you with your
-// merchant account (PROMPTS.md Step 13). Everything Whish-specific stays in this file.
+// Whish Pay provider (hosted "collect" checkout). Everything Whish-specific stays in this file.
 //
-// Secrets (set with `supabase secrets set ...`):
-//   WHISH_API_URL       base URL of the Whish merchant API (sandbox first)
-//   WHISH_CHANNEL       your channel / merchant id
-//   WHISH_SECRET        your API secret
+// Built from the API shape used by public Whish Pay integrations (see docs/PAYMENTS.md §2b).
+// Whish gives each merchant the exact docs + sandbox credentials: compare them with the
+// CHECK(whish) notes below before going live.
+//
+// Secrets (set with `npx supabase secrets set ...`):
+//   WHISH_API_URL       sandbox:    https://lb.sandbox.whish.money/itel-service/api
+//                       production: https://whish.money/itel-service/api
+//   WHISH_CHANNEL       channel id Whish gives you
+//   WHISH_SECRET        API secret Whish gives you
 //   WHISH_WEBSITE_URL   the website URL registered with Whish
 //
-// Before writing code, confirm with Whish (docs/PAYMENTS.md §2): USD collection, hosted checkout
-// for mobile, callback format + how to verify it, status endpoint, refund/payout APIs.
+// Sandbox test payer (public test data): phone 96170902894, OTP 111111 → success, any other OTP → failure.
 import type { PaymentProvider, ProviderStatus } from './provider.ts';
 
 function env(name: string): string {
@@ -17,59 +20,96 @@ function env(name: string): string {
   return v;
 }
 
+type Envelope = { status?: boolean; code?: string | null; dialog?: { title?: string; message?: string } | null; data?: Record<string, unknown> | null };
+
+/**
+ * Every Whish call is a POST with the merchant headers. Whish answers HTTP 200 with
+ * `{ status: true, data }` on success and `{ status: false, dialog: { message } }` on errors.
+ */
 async function call(path: string, body: unknown): Promise<Record<string, unknown>> {
-  const res = await fetch(`${env('WHISH_API_URL')}${path}`, {
+  const base = env('WHISH_API_URL').replace(/\/+$/, '');
+  const res = await fetch(`${base}${path}`, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
-      // TODO(whish): replace with the auth headers from the Whish docs (e.g. channel + secret).
+      accept: 'application/json',
       channel: env('WHISH_CHANNEL'),
       secret: env('WHISH_SECRET'),
-      websiteurl: env('WHISH_WEBSITE_URL'),
+      websiteUrl: env('WHISH_WEBSITE_URL'),
     },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(20_000),
   });
-  const json = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) throw new Error(`WHISH_HTTP_${res.status}`);
-  return json;
+  const json = (await res.json().catch(() => ({}))) as Envelope;
+  if (!json.status) {
+    // Never log the secret; the dialog message is safe to log.
+    throw new Error(`WHISH_ERROR: ${json.dialog?.message ?? json.code ?? 'unknown'}`);
+  }
+  return json.data ?? {};
+}
+
+/** Whish wants a whole-number externalId. We use payments.external_no (a bigint sequence). */
+function externalId(ref: string): number {
+  const n = Number(ref);
+  if (!Number.isSafeInteger(n) || n <= 0) throw new Error('WHISH_BAD_REFERENCE');
+  return n;
+}
+
+/** CHECK(whish): confirm the full list of collectStatus values with Whish. */
+export function mapStatus(raw: unknown): ProviderStatus {
+  const s = String(raw ?? '').trim().toLowerCase();
+  if (['success', 'succeeded', 'paid', 'completed'].includes(s)) return 'succeeded';
+  if (['failed', 'failure', 'rejected', 'cancelled', 'canceled', 'declined'].includes(s)) return 'failed';
+  if (['expired', 'timeout'].includes(s)) return 'expired';
+  return 'pending';
 }
 
 export const whish: PaymentProvider = {
   name: 'whish',
 
   async createPayment(input) {
-    // TODO(whish): endpoint + field names from the docs. Amount must be USD (see §2 questions).
-    const r = await call('/payment/whish', {
-      amount: input.amountUsd,
+    if (!input.externalNo) throw new Error('WHISH_BAD_REFERENCE');
+    const ref = String(input.externalNo);
+    const data = await call('/payment/whish', {
+      amount: Number(input.amountUsd), // USD, 2 decimals
       currency: 'USD',
       invoice: input.description,
-      externalId: input.paymentId,
-      successCallbackUrl: input.callbackUrl,
-      failureCallbackUrl: input.callbackUrl,
+      externalId: externalId(ref),
+      // Whish calls these server-to-server. We add ?ref= ourselves so we never depend on
+      // what Whish appends, and we ALWAYS re-check the status before settling.
+      successCallbackUrl: withRef(input.callbackUrl, ref, 'success'),
+      failureCallbackUrl: withRef(input.callbackUrl, ref, 'failure'),
       successRedirectUrl: input.successUrl,
       failureRedirectUrl: input.failureUrl,
     });
-    const redirectUrl = String((r.data as Record<string, unknown> | undefined)?.collectUrl ?? '');
-    if (!redirectUrl) throw new Error('WHISH_NO_REDIRECT');
-    // If Whish returns its own id, use it; otherwise our payment id is the reference.
-    return { redirectUrl, providerRef: input.paymentId };
+    const redirectUrl = String(data.collectUrl ?? '');
+    if (!/^https:\/\//.test(redirectUrl)) throw new Error('WHISH_NO_REDIRECT');
+    return { redirectUrl, providerRef: ref };
   },
 
   async getStatus(providerRef): Promise<ProviderStatus> {
-    // TODO(whish): status endpoint + mapping from the docs.
-    const r = await call('/payment/collect/status', { currency: 'USD', externalId: providerRef });
-    const s = String((r.data as Record<string, unknown> | undefined)?.collectStatus ?? '').toLowerCase();
-    if (s === 'success' || s === 'succeeded' || s === 'paid') return 'succeeded';
-    if (s === 'failed' || s === 'rejected' || s === 'cancelled') return 'failed';
-    if (s === 'expired') return 'expired';
-    return 'pending';
+    const data = await call('/payment/collect/status', { currency: 'USD', externalId: externalId(providerRef) });
+    return mapStatus(data.collectStatus);
   },
 
   async parseCallback(req) {
-    // TODO(whish): verify the callback as the docs describe (signature/secret). We ALWAYS
-    // re-check the status with getStatus() before settling, so a forged callback can't pay.
+    // Callbacks are NOT trusted (no signature in the public API): this only extracts which
+    // payment to re-check. A forged callback can at most trigger a status check.
     const url = new URL(req.url);
-    const ref = url.searchParams.get('externalId') ?? (await req.clone().json().catch(() => ({})))?.externalId;
-    return ref ? { providerRef: String(ref) } : null;
+    let ref = url.searchParams.get('ref') ?? url.searchParams.get('externalId');
+    if (!ref && req.method === 'POST') {
+      const body = (await req.clone().json().catch(() => ({}))) as Record<string, unknown>;
+      ref = body.externalId != null ? String(body.externalId) : null;
+    }
+    if (!ref || !/^\d{1,15}$/.test(ref)) return null;
+    return { providerRef: ref };
   },
 };
+
+function withRef(url: string, ref: string, outcome: 'success' | 'failure') {
+  const u = new URL(url);
+  u.searchParams.set('ref', ref);
+  u.searchParams.set('outcome', outcome);
+  return u.toString();
+}

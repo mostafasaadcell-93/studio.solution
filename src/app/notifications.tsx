@@ -1,4 +1,4 @@
-import { router, type Href } from 'expo-router';
+import { router } from 'expo-router';
 import { Bell } from 'lucide-react-native';
 import { useEffect } from 'react';
 import { View } from 'react-native';
@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { QueryView, Screen } from '@/components/app/Screen';
 import { Card, Divider, EmptyState, PressableScale, ScreenHeader, Text } from '@/components/ui';
 import { useNotifications, useRefreshMarket } from '@/features/market/api';
+import { routeFor } from '@/features/notifications/route';
 import { formatDate, formatDateTime } from '@/lib/dates';
 import { formatUsd } from '@/lib/money';
 import { rpc } from '@/lib/supabase';
@@ -14,14 +15,6 @@ import type { AppNotification } from '@/lib/types';
 import { colors } from '@/theme/tokens';
 
 /** Notification data stores a route; a few are normalised to real screens. */
-export function routeFor(n: Pick<AppNotification, 'data'>): Href | null {
-  const r = n.data?.route;
-  if (!r) return null;
-  const m = /^\/requests\/(.+)$/.exec(r);
-  if (m) return `/quote/send/${m[1]}` as Href;
-  return r as Href;
-}
-
 /** Money params are shown as $ amounts in the user's language. */
 function params(n: AppNotification) {
   const p: Record<string, string | number> = { ...n.params };

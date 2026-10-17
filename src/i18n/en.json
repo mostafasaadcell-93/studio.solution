@@ -169,7 +169,8 @@
     "INVALID_TEXT": "Write between 10 and 1,000 characters.",
     "NOT_PAID_IN_FULL": "The booking isn't paid in full yet.",
     "INVALID_VALUE": "That value isn't allowed.",
-    "DEV_ONLY": "Only available in test mode."
+    "DEV_ONLY": "Only available in test mode.",
+    "ALREADY_REPLIED": "You already replied to this review."
   },
   "contact": {
     "blocked": "Contact details can't be shared before booking. They unlock automatically after the deposit.",
@@ -330,7 +331,8 @@
     "approvedBody": "Your profile now appears in search. Let's get your first booking.",
     "rejectedTitle": "Your profile needs changes",
     "checkStatus": "Check status",
-    "editProfile": "Edit profile"
+    "editProfile": "Edit profile",
+    "makeCover": "Make cover photo"
   },
   "workMode": {
     "on_site": "On-site",
@@ -706,7 +708,15 @@
     "submit": "Post review",
     "thanks": "Thanks for your review!",
     "bookedHere": "Booked on Creative Hub",
-    "replyFrom": "Reply from {{name}}"
+    "replyFrom": "Reply from {{name}}",
+    "reply": "Reply",
+    "replyTitle": "Reply to {{name}}",
+    "replyHelper": "Public. Shown under the review. You can reply once.",
+    "replySend": "Post reply",
+    "replySent": "Reply posted",
+    "yourReviews": "Reviews of your work",
+    "awaitingReply_one": "{{count}} review waiting for your reply",
+    "awaitingReply_other": "{{count}} reviews waiting for your reply"
   },
   "chat": {
     "placeholder": "Message {{name}}…",
@@ -930,7 +940,8 @@
     "verification_draft": "Profile not submitted",
     "verification_pending": "Under review",
     "verification_approved": "Approved and visible",
-    "verification_rejected": "Needs changes"
+    "verification_rejected": "Needs changes",
+    "myReviews": "My reviews"
   },
   "legal": {
     "draft": "Draft text: to be reviewed by a lawyer before launch."
@@ -1244,5 +1255,9 @@
     "settingsWarnBody": "Every change is saved in the audit log with your name.",
     "value": "Value",
     "enterPercent": "Percent, e.g. 10"
+  },
+  "badges": {
+    "topRated": "Top rated",
+    "fastReply": "Fast reply"
   }
 }

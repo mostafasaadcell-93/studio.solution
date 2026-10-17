@@ -19,7 +19,8 @@ export interface PaymentProvider {
   name: 'whish' | 'mock';
   /** Create a hosted payment and return where to send the user. */
   createPayment(input: {
-    paymentId: string;          // our payments.id (uuid) — used as the merchant reference
+    paymentId: string;          // our payments.id (uuid)
+    externalNo: number;         // payments.external_no — numeric merchant reference (Whish externalId)
     amountUsd: string;          // "360.00"
     description: string;        // "Creative Hub deposit CH-2481"
     successUrl: string;         // deep link back into the app
@@ -36,6 +37,25 @@ export interface PaymentProvider {
 - `PAYMENT_PROVIDER=mock|whish` (Edge Function secret) chooses the implementation.
 - **MockProvider** (build this first, used until Whish credentials arrive): `redirectUrl` points to an in-app route `/(dev)/mock-pay/[paymentId]` showing the amount with **Pay** / **Fail** buttons that call the `mock-payment-callback` function. Disabled when `APP_ENV=production`.
 - **WhishProvider**: implemented from the documentation Whish gives you with your merchant account (their Whish Pay merchant API uses credentials such as a channel/merchant id, a secret, and your registered website URL, and a hosted checkout that the customer confirms in the Whish app). Keep all Whish specifics inside this one file.
+
+### 2b. Whish implementation (built, tested against a fake Whish server)
+
+Built from the API shape used by public Whish Pay integrations. **Compare with the docs Whish sends you** and adjust only `whish.ts` if anything differs.
+
+| Item | Value |
+|---|---|
+| Base URL | sandbox `https://lb.sandbox.whish.money/itel-service/api` · production `https://whish.money/itel-service/api` |
+| Headers | `channel`, `secret`, `websiteUrl` (all from Whish) |
+| Create checkout | `POST /payment/whish` `{ amount, currency: "USD", invoice, externalId, successCallbackUrl, failureCallbackUrl, successRedirectUrl, failureRedirectUrl }` → `data.collectUrl` |
+| Status | `POST /payment/collect/status` `{ currency, externalId }` → `data.collectStatus` (`success` = paid) |
+| Envelope | `{ status: true, data }` on success, `{ status: false, dialog: { message } }` on errors |
+| Sandbox payer | phone `96170902894`, OTP `111111` (success; any other OTP fails) |
+
+How we use it:
+- `externalId` must be a whole number → `payments.external_no` (sequence from 100001), stored as `provider_ref`.
+- Callback URLs are our `payments-webhook?ref=<externalId>`. Callbacks are **not trusted**: the webhook always asks `collect/status` before settling, so a fake callback can't mark anything paid. `payments-reconcile` (every 5 min) settles payments whose callback got lost.
+- Redirect URLs go through `payments-return` (an https page that forwards to the app deep link and only allows `creativehub://`, `exp://` and origins in `APP_WEB_ORIGINS`).
+- Tests: `supabase/functions/_shared/payments/whish.test.ts` (request shape) + a full local run: checkout → early callback ignored → reconcile settles → duplicate callback no-op → ledger balanced.
 
 ### Questions to ask Whish when opening the merchant account
 - Can we collect in **USD**? (If not, we add an LBP conversion step.)

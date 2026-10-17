@@ -6,16 +6,16 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
+import { routeFor } from '@/features/notifications/route';
 import { supabase } from '@/lib/supabase';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
 });
 
-function toRoute(route?: unknown): Href {
-  const r = typeof route === 'string' ? route : '/notifications';
-  const m = /^\/requests\/(.+)$/.exec(r);
-  return (m ? `/quote/send/${m[1]}` : r) as Href;
+function toRoute(data?: Record<string, unknown>): Href {
+  const route = typeof data?.route === 'string' ? data.route : '/notifications';
+  return routeFor({ type: typeof data?.type === 'string' ? data.type : null, data: { route } }) ?? '/notifications';
 }
 
 /**
@@ -51,7 +51,7 @@ export function PushManager() {
   useEffect(() => {
     if (Platform.OS === 'web') return;
     const sub = Notifications.addNotificationResponseReceivedListener((r) => {
-      router.push(toRoute(r.notification.request.content.data?.route));
+      router.push(toRoute(r.notification.request.content.data));
     });
     return () => sub.remove();
   }, []);

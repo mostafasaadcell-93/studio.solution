@@ -1,5 +1,5 @@
 import { router, type Href } from 'expo-router';
-import { Briefcase, Eye, Image as ImageIcon, LayoutGrid, MapPin, Package, ShieldCheck, User, Wallet } from 'lucide-react-native';
+import { Briefcase, Eye, Image as ImageIcon, LayoutGrid, MapPin, Package, ShieldCheck, Star, User, Wallet } from 'lucide-react-native';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -19,6 +19,8 @@ export default function EditProfile() {
       {profile && profile.strikes > 0 ? <Notice tone="warning" title={t('account.strikes', { count: profile.strikes })} body={t('account.strikesBody')} /> : null}
       <Card padded={false}>
         <MenuRow icon={Eye} label={t('account.viewPublic')} onPress={() => router.push(`/creative/${userId}` as Href)} />
+        <Divider />
+        <MenuRow icon={Star} label={t('account.myReviews')} onPress={() => router.push(`/creative/${userId}?tab=reviews` as Href)} />
       </Card>
       <Card padded={false}>
         <MenuRow icon={User} label={t('wizard.basicsTitle')} onPress={() => go('basics')} />

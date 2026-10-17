@@ -52,7 +52,7 @@ npx supabase link --project-ref YOUR-PROJECT-REF
 npx supabase db push
 ```
 `YOUR-PROJECT-REF` is the part of the URL before `.supabase.co`.
-`db push` creates every table, rule, function and storage bucket (11 migrations).
+`db push` creates every table, rule, function and storage bucket (12 migrations).
 
 Then set the server secrets and deploy the functions:
 ```
@@ -60,6 +60,7 @@ npx supabase secrets set PAYMENT_PROVIDER=mock CRON_SECRET=pick-a-long-random-st
 npx supabase functions deploy payments-create
 npx supabase functions deploy payments-webhook --no-verify-jwt
 npx supabase functions deploy payments-reconcile --no-verify-jwt
+npx supabase functions deploy payments-return --no-verify-jwt
 npx supabase functions deploy send-push --no-verify-jwt
 ```
 
@@ -117,16 +118,24 @@ Then in Supabase: **Database → Webhooks → Create**: table `notifications`, e
 type **Supabase Edge Function** → `send-push`, add HTTP header `x-cron-secret` = your CRON_SECRET.
 After `npm run push:strings`, redeploy `send-push` whenever you change notification texts.
 
-## 6. Real Whish payments (later)
+## 6. Real Whish payments
 
-1. Open a Whish merchant account and ask the questions in `docs/PAYMENTS.md` §2.
-2. Finish `supabase/functions/_shared/payments/whish.ts` with their API docs (the TODOs mark every spot).
-3. ```
-   npx supabase secrets set PAYMENT_PROVIDER=whish WHISH_API_URL=... WHISH_CHANNEL=... WHISH_SECRET=... WHISH_WEBSITE_URL=...
+The Whish code is written and tested (see `docs/PAYMENTS.md` §2b). You only need credentials.
+
+1. Open a **Whish merchant account** (Whish Pay / business). Ask for: **channel**, **secret**, the **website URL** they register for you,
+   and **sandbox** access. Also ask the questions in `docs/PAYMENTS.md` §2.
+2. Compare their API docs with the table in `docs/PAYMENTS.md` §2b. If a name differs, it's a small edit in
+   `supabase/functions/_shared/payments/whish.ts` (send me their docs and I'll do it).
+3. Sandbox first:
+   ```
+   npx supabase secrets set PAYMENT_PROVIDER=whish WHISH_API_URL=https://lb.sandbox.whish.money/itel-service/api WHISH_CHANNEL=... WHISH_SECRET=... WHISH_WEBSITE_URL=...
    npx supabase functions deploy payments-create
    npx supabase functions deploy payments-webhook --no-verify-jwt
+   npx supabase functions deploy payments-reconcile --no-verify-jwt
+   npx supabase functions deploy payments-return --no-verify-jwt
    ```
-4. In the admin panel → Settings: **Payment provider = whish**, **Allow test payments = false**.
+   Testing in the browser too? Also set `APP_WEB_ORIGINS=http://localhost:8081`.
+4. In the admin panel → Settings: **Payment provider = whish**.
 5. Reconcile lost callbacks every 5 minutes. Run once in the SQL editor:
    ```sql
    select cron.schedule('reconcile_payments', '*/5 * * * *', $$
@@ -135,6 +144,10 @@ After `npm run push:strings`, redeploy `send-push` whenever you change notificat
        headers := jsonb_build_object('x-cron-secret', 'YOUR_CRON_SECRET')
      ) $$);
    ```
+6. Pay a deposit in the app. On the Whish sandbox page use phone **96170902894** and OTP **111111**.
+   The booking should turn **Confirmed** within a few seconds.
+7. Going live: switch `WHISH_API_URL` to `https://whish.money/itel-service/api` with your live channel/secret,
+   set **Allow test payments = false**, and do one real $1 test.
 
 ## 7. Before launch (checklist)
 

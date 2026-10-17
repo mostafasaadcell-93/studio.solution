@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
     title: fill(s.title, n.params ?? {}),
     body: fill(s.body, n.params ?? {}),
     sound: 'default',
-    data: { route: n.data?.route ?? '/notifications', notificationId: n.id },
+    data: { route: n.data?.route ?? '/notifications', type: n.type, notificationId: n.id },
   }));
   const res = await fetch('https://exp.host/--/api/v2/push/send', {
     method: 'POST',

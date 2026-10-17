@@ -1,5 +1,5 @@
 import * as ImagePicker from 'expo-image-picker';
-import { ArrowDown, ArrowUp, ImagePlus, Trash2 } from 'lucide-react-native';
+import { ArrowDown, ArrowUp, ImagePlus, ImageUp, Trash2 } from 'lucide-react-native';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -48,18 +48,23 @@ export default function Portfolio() {
     }
   };
 
-  const move = async (index: number, dir: -1 | 1) => {
-    const a = items[index];
-    const b = items[index + dir];
-    if (!a || !b) return;
-    await Promise.all([
-      supabase.from('portfolio_items').update({ sort: index + dir }).eq('id', a.id),
-      supabase.from('portfolio_items').update({ sort: index }).eq('id', b.id),
-    ]);
-    // normalise the rest so sorts stay unique
-    await Promise.all(items.map((it, i) => (it.id === a.id || it.id === b.id ? null : supabase.from('portfolio_items').update({ sort: i }).eq('id', it.id))));
+  /** Writes the new order for every photo (sort = position), so sorts stay unique. */
+  const reorder = async (next: PortfolioItem[]) => {
+    try {
+      await Promise.all(next.map((it, i) => (it.sort === i ? null : supabase.from('portfolio_items').update({ sort: i }).eq('id', it.id).then(must))));
+    } catch (e) {
+      setError(errorMessage(e, t));
+    }
     await invalidate();
   };
+  const move = (index: number, dir: -1 | 1) => {
+    const j = index + dir;
+    if (j < 0 || j >= items.length) return;
+    const next = [...items];
+    [next[index], next[j]] = [next[j], next[index]];
+    return reorder(next);
+  };
+  const makeCover = (index: number) => reorder([items[index], ...items.filter((_, i) => i !== index)]);
 
   const remove = async (item: PortfolioItem) => {
     await supabase.from('portfolio_items').delete().eq('id', item.id);
@@ -91,16 +96,16 @@ export default function Portfolio() {
       <Notice tone="amber" title={t('wizard.photoRuleTitle')} body={t('wizard.photoRuleBody')} />
       <View style={{ gap: 12 }}>
         {items.map((it, i) => (
-          <PortfolioRow key={it.id} item={it} index={i} count={items.length} onMove={move} onRemove={remove} onSaved={invalidate} />
+          <PortfolioRow key={it.id} item={it} index={i} count={items.length} onMove={move} onCover={makeCover} onRemove={remove} onSaved={invalidate} />
         ))}
       </View>
     </WizardScreen>
   );
 }
 
-function PortfolioRow({ item, index, count, onMove, onRemove, onSaved }: {
+function PortfolioRow({ item, index, count, onMove, onCover, onRemove, onSaved }: {
   item: PortfolioItem; index: number; count: number;
-  onMove: (i: number, d: -1 | 1) => void; onRemove: (i: PortfolioItem) => void; onSaved: () => void;
+  onMove: (i: number, d: -1 | 1) => void; onCover: (i: number) => void; onRemove: (i: PortfolioItem) => void; onSaved: () => void;
 }) {
   const { t } = useTranslation();
   const [caption, setCaption] = useState(item.caption);
@@ -115,8 +120,9 @@ function PortfolioRow({ item, index, count, onMove, onRemove, onSaved }: {
             {index === 0 ? t('wizard.coverPhoto') : t('wizard.photoN', { n: index + 1 })}
           </Text>
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <IconButton icon={ArrowUp} size={40} accessibilityLabel={t('wizard.moveUp')} onPress={() => onMove(index, -1)} />
-            <IconButton icon={ArrowDown} size={40} accessibilityLabel={t('wizard.moveDown')} onPress={() => index < count - 1 && onMove(index, 1)} />
+            <IconButton icon={ArrowUp} size={40} accessibilityLabel={t('wizard.moveUp')} disabled={index === 0} onPress={() => onMove(index, -1)} />
+            <IconButton icon={ArrowDown} size={40} accessibilityLabel={t('wizard.moveDown')} disabled={index === count - 1} onPress={() => onMove(index, 1)} />
+            {index > 0 ? <IconButton icon={ImageUp} size={40} accessibilityLabel={t('wizard.makeCover')} onPress={() => onCover(index)} /> : null}
             <PressableScale accessibilityRole="button" accessibilityLabel={t('common.delete')} onPress={() => onRemove(item)} style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.dangerSoft }}>
               <Trash2 size={18} color={colors.danger} />
             </PressableScale>

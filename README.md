@@ -14,7 +14,7 @@ and **pay only inside the app**: 30% deposit, 70% balance, money held in escrow,
 | Creative app: 7-step onboarding with verification, Today dashboard, Requests, send quote (live fee breakdown), calendar with day blocking, inbox, wallet & withdraw, edit profile | ✅ |
 | Admin panel (web, `/admin`): overview KPIs, bookings with ledger, disputes with split, verification queue, payouts, refunds, users & strikes, moderation, revenue CSV, platform settings | ✅ |
 | Database: all tables + row-level security, double-entry ledger, every money rule as server functions, contact-sharing filter, scheduled jobs | ✅ tested (`supabase/tests`) |
-| Payments | ✅ test payments (mock). Whish: server code skeleton in `supabase/functions/_shared/payments/whish.ts`, needs Whish's API docs |
+| Payments | ✅ test payments (mock). ✅ Whish code written + tested against a fake Whish server; needs your merchant credentials (SETUP.md §6) |
 | Push notifications | ✅ code ready; needs an EAS build + one Supabase webhook (SETUP.md) |
 | Legal texts | ⚠️ drafts in `src/features/legal/content.ts`, need a lawyer |
 
