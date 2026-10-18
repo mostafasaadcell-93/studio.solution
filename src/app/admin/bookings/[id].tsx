@@ -17,6 +17,8 @@ import { must, rpc, supabase } from '@/lib/supabase';
 
 type Ledger = { id: number; txn_id: string; account: string; user_id: string | null; amount_usd: string; entry_type: string; created_at: string };
 
+type ChatRow = { id: string; sender_id: string | null; kind: string; body: string | null; system_key: string | null; attachment_path: string | null; created_at: string };
+
 export default function AdminBookingDetail() {
   const { t } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -25,6 +27,10 @@ export default function AdminBookingDetail() {
   const q = useBooking(id);
   const modal = useInputModal();
   const money = useQuery({ queryKey: ['admin', 'money', id], queryFn: () => rpc<Record<string, number>>('admin_booking_money', { p_booking: id }) });
+  const chat = useQuery({
+    queryKey: ['admin', 'chat', id],
+    queryFn: async () => must(await supabase.from('messages').select('id,sender_id,kind,body,system_key,attachment_path,created_at').eq('booking_id', id).order('created_at').limit(500)) as ChatRow[],
+  });
   const ledger = useQuery({ queryKey: ['admin', 'ledger', id], queryFn: async () => must(await supabase.from('ledger_entries').select('*').eq('booking_id', id).order('id')) as Ledger[] });
   const b = q.data?.booking;
   const people = useAdminPeople([b?.client_id, b?.creative_id]);
@@ -104,6 +110,25 @@ export default function AdminBookingDetail() {
                 { key: 't', label: t('admin.when'), render: (p) => <Text variant="caption" color="ink2">{formatDateTime(p.created_at)}</Text> },
               ]}
             />
+          </Panel>
+          <Panel title={t('admin.chat')} sub={t('admin.chatSub')}>
+            {(chat.data ?? []).length === 0 ? (
+              <Text variant="caption" color="ink2" style={{ padding: 20 }}>{t('admin.noChat')}</Text>
+            ) : (
+              <View style={{ paddingHorizontal: 20, paddingBottom: 16, gap: 8 }}>
+                {(chat.data ?? []).map((m) => (
+                  <View key={m.id} style={{ flexDirection: 'row', gap: 10 }}>
+                    <Text variant="caption" color="ink3" style={{ width: 120 }}>{formatDateTime(m.created_at)}</Text>
+                    <Text variant="captionStrong" style={{ width: 130 }} numberOfLines={1}>
+                      {m.kind === 'system' ? t('admin.system') : m.sender_id === b.client_id ? client?.full_name ?? t('admin.client') : creative?.full_name ?? t('admin.creative')}
+                    </Text>
+                    <Text variant="caption" color={m.kind === 'system' ? 'ink2' : 'ink'} style={{ flex: 1 }}>
+                      {m.kind === 'system' ? t(`system.${m.system_key}`, { defaultValue: m.system_key ?? '' }) : m.kind === 'image' ? `📷 ${t('chat.photo')}` : m.body}
+                    </Text>
+                  </View>
+                ))}
+              </View>
+            )}
           </Panel>
           <Panel title={t('admin.ledger')} sub={t('admin.ledgerSub')}>
             <Table

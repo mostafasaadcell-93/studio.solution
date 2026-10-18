@@ -14,7 +14,7 @@ export function CrashScreen({ error, retry }: ErrorBoundaryProps) {
   const [busy, setBusy] = useState(false);
   const t = (k: string) => i18n.t(k);
   const rtl = i18n.language === 'ar';
-  if (__DEV__) console.error(error);
+  console.error('[crash]', error?.message, error?.stack?.split('\n').slice(0, 4).join(' | '));
   return (
     <View style={{ flex: 1, backgroundColor: colors.paper, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 }}>
       <View style={{ width: 56, height: 56, borderRadius: 28, borderWidth: 3, borderColor: colors.amber, alignItems: 'center', justifyContent: 'center' }}>

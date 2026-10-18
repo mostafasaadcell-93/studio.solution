@@ -21,7 +21,17 @@ const KEYS: { key: string; kind: 'pct' | 'num' | 'text' | 'bool' }[] = [
   { key: 'strikes_to_suspend', kind: 'num' },
   { key: 'payment_provider', kind: 'text' },
   { key: 'allow_mock_payments', kind: 'bool' },
+  { key: 'min_app_version', kind: 'text' },
+  { key: 'store_url_ios', kind: 'text' },
+  { key: 'store_url_android', kind: 'text' },
 ];
+
+const TEXT_HINT: Record<string, string> = {
+  payment_provider: 'mock / whish',
+  min_app_version: '1.0.0',
+  store_url_ios: 'https://apps.apple.com/app/…',
+  store_url_android: 'https://play.google.com/store/apps/details?id=com.creativehub.app',
+};
 
 export default function AdminSettings() {
   const { t } = useTranslation();
@@ -53,7 +63,7 @@ export default function AdminSettings() {
                   onPress={() =>
                     modal.ask({
                       title: t(`settings.${k.key}`),
-                      label: k.kind === 'pct' ? t('admin.enterPercent') : k.kind === 'bool' ? 'true / false' : k.kind === 'text' ? 'mock / whish' : t('admin.value'),
+                      label: k.kind === 'pct' ? t('admin.enterPercent') : k.kind === 'bool' ? 'true / false' : k.kind === 'text' ? TEXT_HINT[k.key] ?? t('admin.value') : t('admin.value'),
                       initial: k.kind === 'pct' ? String(Math.round(Number(s[k.key]) * 1000) / 10) : String(s[k.key] ?? ''),
                       onSubmit: async (v) => {
                         const value = k.kind === 'pct' ? Number(v) / 100 : k.kind === 'num' ? Number(v) : k.kind === 'bool' ? v === 'true' : v;

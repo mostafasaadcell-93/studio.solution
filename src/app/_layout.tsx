@@ -16,11 +16,13 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { CrashScreen } from '@/components/app/CrashScreen';
 import { OfflineBanner } from '@/components/app/OfflineBanner';
 import { ToastProvider } from '@/components/ui';
+import { UpdateGate } from '@/features/app/UpdateGate';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { useAuthDeepLinks } from '@/features/auth/useAuthDeepLinks';
 import { PushManager } from '@/features/push/PushManager';
@@ -67,23 +69,26 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.paper }}>
-      <SafeAreaProvider>
-        <QueryClientProvider client={queryClient}>
-          <BottomSheetModalProvider>
-            <ToastProvider>
-              <StatusBar style="dark" />
-              <AuthProvider>
-                <PushManager />
-                <AuthLinks />
-                <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
-                  <Stack.Screen name="location-picker" options={{ presentation: 'modal' }} />
-                </Stack>
-                <OfflineBanner />
-              </AuthProvider>
-            </ToastProvider>
-          </BottomSheetModalProvider>
-        </QueryClientProvider>
-      </SafeAreaProvider>
+      <KeyboardProvider>
+        <SafeAreaProvider>
+          <QueryClientProvider client={queryClient}>
+            <BottomSheetModalProvider>
+              <ToastProvider>
+                <StatusBar style="dark" />
+                <AuthProvider>
+                  <PushManager />
+                  <AuthLinks />
+                  <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
+                    <Stack.Screen name="location-picker" options={{ presentation: 'modal' }} />
+                  </Stack>
+                  <OfflineBanner />
+                  <UpdateGate />
+                </AuthProvider>
+              </ToastProvider>
+            </BottomSheetModalProvider>
+          </QueryClientProvider>
+        </SafeAreaProvider>
+      </KeyboardProvider>
     </GestureHandlerRootView>
   );
 }

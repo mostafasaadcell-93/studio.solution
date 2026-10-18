@@ -46,3 +46,7 @@ example
 .env
 .env.*
 !.env.example
+
+# Playwright
+e2e/report/
+test-results/

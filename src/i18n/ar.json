@@ -32,7 +32,9 @@
     "restartTitle": "إعادة التشغيل لتغيير اللغة",
     "restartBody": "سيُعاد تشغيل التطبيق لتغيير اتجاه الواجهة.",
     "restart": "إعادة التشغيل",
-    "switch": "تغيير اللغة"
+    "switch": "تغيير اللغة",
+    "reopenTitle": "أعد فتح التطبيق",
+    "reopenBody": "أغلق Creative Hub وافتحه مجددًا لإكمال تغيير اللغة."
   },
   "status": {
     "requested": "مطلوب",
@@ -174,7 +176,8 @@
     "NOT_PAID_IN_FULL": "الحجز غير مدفوع بالكامل بعد.",
     "INVALID_VALUE": "هذه القيمة غير مسموحة.",
     "DEV_ONLY": "متاح في وضع الاختبار فقط.",
-    "ALREADY_REPLIED": "لقد رددت على هذا التقييم من قبل."
+    "ALREADY_REPLIED": "لقد رددت على هذا التقييم من قبل.",
+    "CANNOT_CHANGE_SELF": "لا يمكنك تغيير حالة حسابك بنفسك."
   },
   "contact": {
     "blocked": "لا يمكن مشاركة معلومات التواصل قبل الحجز. تُفتح تلقائيًا بعد دفع العربون.",
@@ -1209,7 +1212,10 @@
     "min_payout_usd": "الحد الأدنى للسحب (دولار)",
     "strikes_to_suspend": "عدد الإنذارات للإيقاف",
     "payment_provider": "مزوّد الدفع",
-    "allow_mock_payments": "السماح بالدفع التجريبي"
+    "allow_mock_payments": "السماح بالدفع التجريبي",
+    "min_app_version": "أدنى إصدار للتطبيق",
+    "store_url_ios": "رابط App Store",
+    "store_url_android": "رابط Google Play"
   },
   "admin": {
     "title": "الإدارة",
@@ -1362,7 +1368,13 @@
     "strikesN_one": "{{count}} إنذار",
     "strikesN_two": "{{count}} إنذار",
     "strikesN_few": "{{count}} إنذار",
-    "strikesN_many": "{{count}} إنذار"
+    "strikesN_many": "{{count}} إنذار",
+    "addStrike": "إضافة إنذار",
+    "addStrikeNote": "السبب (سيتم إعلام المستخدم)",
+    "chat": "الدردشة",
+    "chatSub": "للقراءة فقط. استخدمها لفهم النزاعات.",
+    "noChat": "لا رسائل.",
+    "system": "النظام"
   },
   "badges": {
     "topRated": "الأعلى تقييمًا",
@@ -1376,5 +1388,11 @@
   },
   "offline": {
     "banner": "أنت غير متصل بالإنترنت. سنحدّث عند عودة الاتصال."
+  },
+  "update": {
+    "title": "حان وقت التحديث",
+    "body": "هذا الإصدار من Creative Hub قديم ولا يحمي حجوزاتك ومدفوعاتك. يرجى التحديث إلى الإصدار {{version}} أو أحدث.",
+    "button": "حدّث الآن",
+    "current": "إصدارك: {{version}}"
   }
 }

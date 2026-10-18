@@ -113,17 +113,24 @@ Check in Supabase → **Integrations → Cron**. If the list is empty, pg_cron w
 `db push`: enable it and run `npx supabase db push` again (or run the `do $$ … cron.schedule …` block at the
 end of `supabase/migrations/20261007000900_wallet_admin_search.sql` in the SQL editor).
 
-### Push notifications
-Push needs a real build (not Expo Go):
+### Push notifications + a real installable app
+Expo Go can't receive push notifications, so build a real app once (free on EAS, takes ~15 min in the cloud):
 ```
 npm install -g eas-cli
 eas login
-eas init          (adds the projectId the app needs)
-eas build --profile development --platform android
+eas init                 (links the project and adds its projectId)
+eas update:configure     (lets you ship fixes without a new build, see below)
+eas build --profile preview --platform android
 ```
+When it finishes, open the link on your Android phone and install the APK. iPhone builds need an Apple Developer account
+($99/year): `eas build --profile preview --platform ios`.
+
 Then in Supabase: **Database → Webhooks → Create**: table `notifications`, event **Insert**,
 type **Supabase Edge Function** → `send-push`, add HTTP header `x-cron-secret` = your CRON_SECRET.
 After `npm run push:strings`, redeploy `send-push` whenever you change notification texts.
+
+**Shipping a fix without a new build:** `eas update --channel preview --message "fix chat"`. Phones get it the next
+time the app opens twice. (Changes to `app.json` or new native packages still need a new build.)
 
 ## 6. Real Whish payments
 
@@ -191,6 +198,7 @@ Store links: privacy `https://YOUR-SITE/legal/privacy`, terms `https://YOUR-SITE
 | `npm run test:db` | Database money tests (needs a local Postgres; see `supabase/tests/run.sh`) |
 | `npm run seed:demo` / `npm run seed:delete` | Add / remove demo data |
 | `npm run push:strings` | Copy notification texts to the push function |
+| `npm run e2e` | Browser tests: full booking with 3 people (see `e2e/README.md`) |
 | `npm run check:security` | Logs in as demo users and tries ~100 attacks (needs demo data + test payments) |
 | `npm run db:types` | Regenerate database types after schema changes |
 

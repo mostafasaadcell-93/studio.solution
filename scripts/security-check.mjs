@@ -155,7 +155,7 @@ for (const [fn, args] of [
   ['admin_cancel_booking', { p_booking: bookingId, p_client_refund: 0, p_note: 'x' }], ['admin_force_complete', { p_booking: bookingId, p_note: 'x' }],
   ['set_user_status', { p_user: c1.id, p_status: 'banned', p_note: 'x' }], ['update_setting', { p_key: 'commission_rate', p_value: 0 }],
   ['review_creative', { p_creative: k2.id, p_approve: true, p_reason: null }], ['dev_shift_booking', { p_booking: bookingId, p_days: 60 }],
-  ['dev_run_jobs', {}], ['mark_payout_sent', { p_id: crypto.randomUUID(), p_reference: 'x' }], ['mark_refund_sent', { p_id: crypto.randomUUID(), p_reference: 'x' }],
+  ['dev_run_jobs', {}], ['admin_add_strike', { p_user: c1.id, p_note: 'x' }], ['mark_payout_sent', { p_id: crypto.randomUUID(), p_reference: 'x' }], ['mark_refund_sent', { p_id: crypto.randomUUID(), p_reference: 'x' }],
 ]) {
   check(`non-admin cannot call ${fn}`, refused(await rpc(k1.token, fn, args)));
 }

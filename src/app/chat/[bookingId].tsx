@@ -3,7 +3,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { Calendar, ChevronLeft, Flag, Phone, Plus, Send, ShieldCheck } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Image, KeyboardAvoidingView, Linking, Platform, TextInput, View } from 'react-native';
+import { FlatList, Image, Linking, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useTranslation } from 'react-i18next';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -119,7 +120,7 @@ export default function Chat() {
       </View>
       {otherId ? <ReportSheet ref={reportSheet} targetUserId={otherId} reasons={['inappropriate', 'other']} context={`chat ${b.code}`} title={t('chat.report')} /> : null}
 
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
         <FlatList
           ref={list}
           data={rows}

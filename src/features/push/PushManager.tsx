@@ -1,4 +1,4 @@
-import Constants from 'expo-constants';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { router, type Href } from 'expo-router';
@@ -24,12 +24,15 @@ function toRoute(data?: Record<string, unknown>): Href {
  * Push needs a development/production build with an EAS projectId (see SETUP.md);
  * in Expo Go or on web this silently does nothing.
  */
+// Expo Go can't receive remote pushes (Android) — skip registration there to avoid noisy errors.
+const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+
 export function PushManager() {
   const { userId, profile } = useAuth();
   const ready = !!userId && !!profile?.onboarded_at;
 
   useEffect(() => {
-    if (!ready || Platform.OS === 'web' || !Device.isDevice) return;
+    if (!ready || Platform.OS === 'web' || !Device.isDevice || isExpoGo) return;
     const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
     if (!projectId) return;
     (async () => {

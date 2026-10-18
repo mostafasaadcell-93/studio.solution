@@ -46,7 +46,11 @@ export default function AdminUserDetail() {
         }
       />
       {p.role === 'creative' ? <LinkText onPress={() => router.push(`/admin/verification/${id}`)}>{t('admin.openVerification')}</LinkText> : null}
-      <Panel title={t('admin.strikesN', { count: p.strikes })} sub={t('admin.strikesSub')}>
+      <Panel
+        title={t('admin.strikesN', { count: p.strikes })}
+        sub={t('admin.strikesSub')}
+        action={<Button label={t('admin.addStrike')} size="sm" variant="secondary" onPress={() => modal.ask({ title: t('admin.addStrike'), label: t('admin.addStrikeNote'), onSubmit: (n) => rpc('admin_add_strike', { p_user: id, p_note: n }).then(done) })} />}
+      >
         <Table
           rows={flags.data ?? []}
           keyOf={(f) => f.id}

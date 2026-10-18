@@ -10,7 +10,7 @@ import { Button, Text } from '@/components/ui';
 import { useRefreshMarket } from '@/features/market/api';
 import { haptic } from '@/lib/haptics';
 import { formatUsd } from '@/lib/money';
-import { must, supabase } from '@/lib/supabase';
+import { must, supabase, uniqueChannel } from '@/lib/supabase';
 import type { Payment } from '@/lib/types';
 import { colors } from '@/theme/tokens';
 
@@ -39,8 +39,7 @@ export default function PaymentReturn() {
 
   useEffect(() => {
     if (!paymentId) return;
-    const ch = supabase
-      .channel(`pay-${paymentId}`)
+    const ch = uniqueChannel(`pay-${paymentId}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'payments', filter: `id=eq.${paymentId}` }, () => q.refetch())
       .subscribe();
     const timer = setInterval(() => Date.now() - started > 60_000 && setTimedOut(true), 5000);

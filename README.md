@@ -18,6 +18,8 @@ and **pay only inside the app**: 30% deposit, 70% balance, money held in escrow,
 | Push notifications | ✅ code ready; needs an EAS build + one Supabase webhook (SETUP.md) |
 | Security | ✅ `npm run check:security`: ~100 attacks through the public API (other users' data, self-promotion, fake payments, admin functions, contact-filter bypass), all refused |
 | Auth emails | ✅ password reset + email confirmation open the app; branded English/Arabic templates in `supabase/templates/` |
+| Tests | ✅ `npm test` (logic), `npm run test:db` (money rules), `npm run e2e` (full booking in a browser), `npm run check:security` |
+| Admin | ✅ guide for daily work, verification, disputes, payouts: `docs/ADMIN_GUIDE.md` |
 | Store | ✅ listing texts EN/AR, privacy answers, reviewer notes: `docs/STORE_LISTING.md` (screenshots in the store kit zip) |
 | Legal texts | ⚠️ drafts in `src/features/legal/content.ts`, need a lawyer |
 

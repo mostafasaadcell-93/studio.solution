@@ -16,8 +16,10 @@
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
     "expo": "~57.0.27",
+    "expo-application": "~57.0.3",
     "expo-constants": "~57.0.21",
     "expo-crypto": "~57.0.3",
+    "expo-dev-client": "~57.0.19",
     "expo-device": "~57.0.2",
     "expo-font": "~57.0.4",
     "expo-haptics": "~57.0.3",
@@ -44,6 +46,7 @@
     "react-i18next": "^17.0.16",
     "react-native": "0.86.3",
     "react-native-gesture-handler": "~2.32.0",
+    "react-native-keyboard-controller": "1.21.9",
     "react-native-reanimated": "4.5.1",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
@@ -55,13 +58,14 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@playwright/test": "^1.56.0",
     "@types/aes-js": "^3.1.4",
     "@types/react": "~19.2.2",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~57.0.2",
+    "supabase": "^2.121.0",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.3",
-    "supabase": "^2.121.0"
+    "vitest": "^5.0.3"
   },
   "scripts": {
     "start": "expo start",
@@ -77,7 +81,8 @@
     "seed:demo": "node scripts/seed-demo.mjs",
     "seed:delete": "node scripts/seed-demo.mjs --delete",
     "build:reference": "node scripts/build-reference-migration.mjs",
-    "check:security": "node scripts/security-check.mjs"
+    "check:security": "node scripts/security-check.mjs",
+    "e2e": "playwright test"
   },
   "private": true
 }

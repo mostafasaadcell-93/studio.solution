@@ -28,7 +28,9 @@
     "restartTitle": "Restart to change language",
     "restartBody": "The app will restart to switch the layout direction.",
     "restart": "Restart",
-    "switch": "Switch language"
+    "switch": "Switch language",
+    "reopenTitle": "Reopen the app",
+    "reopenBody": "Close Creative Hub and open it again to finish switching the language."
   },
   "status": {
     "requested": "Requested",
@@ -170,7 +172,8 @@
     "NOT_PAID_IN_FULL": "The booking isn't paid in full yet.",
     "INVALID_VALUE": "That value isn't allowed.",
     "DEV_ONLY": "Only available in test mode.",
-    "ALREADY_REPLIED": "You already replied to this review."
+    "ALREADY_REPLIED": "You already replied to this review.",
+    "CANNOT_CHANGE_SELF": "You can’t change your own account status."
   },
   "contact": {
     "blocked": "Contact details can't be shared before booking. They unlock automatically after the deposit.",
@@ -1126,7 +1129,10 @@
     "min_payout_usd": "Minimum payout (USD)",
     "strikes_to_suspend": "Strikes to suspend",
     "payment_provider": "Payment provider",
-    "allow_mock_payments": "Allow test payments"
+    "allow_mock_payments": "Allow test payments",
+    "min_app_version": "Minimum app version",
+    "store_url_ios": "App Store link",
+    "store_url_android": "Google Play link"
   },
   "admin": {
     "title": "Admin",
@@ -1263,7 +1269,13 @@
     "settingsWarn": "These rules move money",
     "settingsWarnBody": "Every change is saved in the audit log with your name.",
     "value": "Value",
-    "enterPercent": "Percent, e.g. 10"
+    "enterPercent": "Percent, e.g. 10",
+    "addStrike": "Add strike",
+    "addStrikeNote": "Reason (the user is notified)",
+    "chat": "Chat",
+    "chatSub": "Read-only. Use it to understand disputes.",
+    "noChat": "No messages.",
+    "system": "System"
   },
   "badges": {
     "topRated": "Top rated",
@@ -1277,5 +1289,11 @@
   },
   "offline": {
     "banner": "You're offline. We'll update when you're back online."
+  },
+  "update": {
+    "title": "Time to update",
+    "body": "This version of Creative Hub is too old to keep your bookings and payments safe. Please update to version {{version}} or newer.",
+    "button": "Update now",
+    "current": "Your version: {{version}}"
   }
 }

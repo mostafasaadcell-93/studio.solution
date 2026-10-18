@@ -2,7 +2,7 @@ import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tansta
 import { useEffect } from 'react';
 
 import { useAuth } from '@/features/auth/AuthProvider';
-import { must, rpc, supabase } from '@/lib/supabase';
+import { must, rpc, supabase, uniqueChannel } from '@/lib/supabase';
 import type {
   AppNotification, Booking, BookingEvent, CreativeProfile, Dispute, Message, Package, Payment, PortfolioItem,
   Quote, QuoteRequest, Review, SearchResult,
@@ -250,8 +250,7 @@ export function useBooking(id: string | undefined) {
   // live updates when Realtime is available
   useEffect(() => {
     if (!id) return;
-    const ch = supabase
-      .channel(`booking-${id}`)
+    const ch = uniqueChannel(`booking-${id}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings', filter: `id=eq.${id}` }, () => q.refetch())
       .subscribe();
     return () => {
@@ -341,8 +340,7 @@ export function useMessages(bookingId: string | undefined) {
   });
   useEffect(() => {
     if (!bookingId) return;
-    const ch = supabase
-      .channel(`chat-${bookingId}`)
+    const ch = uniqueChannel(`chat-${bookingId}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: `booking_id=eq.${bookingId}` }, () => q.refetch())
       .subscribe();
     return () => {

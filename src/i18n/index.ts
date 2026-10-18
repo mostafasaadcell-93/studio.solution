@@ -4,7 +4,7 @@ import * as Updates from 'expo-updates';
 import { createInstance } from 'i18next';
 import { useCallback } from 'react';
 import { initReactI18next, useTranslation } from 'react-i18next';
-import { DevSettings, I18nManager, Platform } from 'react-native';
+import { Alert, DevSettings, I18nManager, Platform } from 'react-native';
 
 import ar from './ar.json';
 import en from './en.json';
@@ -54,7 +54,12 @@ async function reloadApp() {
     DevSettings.reload();
     return;
   }
-  await Updates.reloadAsync();
+  try {
+    await Updates.reloadAsync();
+  } catch {
+    // Builds without EAS Update can't reload themselves: ask the user to reopen the app.
+    Alert.alert(i18n.t('language.reopenTitle'), i18n.t('language.reopenBody'));
+  }
 }
 
 /**

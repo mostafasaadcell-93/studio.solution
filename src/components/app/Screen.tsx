@@ -1,8 +1,9 @@
 import { CloudOff } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { RefreshControl, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
+import { RefreshControl, View, type StyleProp, type ViewStyle } from 'react-native';
+import { KeyboardAwareScrollView, KeyboardStickyView } from 'react-native-keyboard-controller';
 import { useTranslation } from 'react-i18next';
-import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 
 import { Button, EmptyState, Skeleton, Text } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
@@ -20,23 +21,28 @@ type ScreenProps = {
   dark?: boolean;
 };
 
-/** Paper background, safe area, optional scroll + fixed header/footer. */
+/**
+ * Paper background, safe area, optional scroll + fixed header/footer.
+ * On phones the focused field scrolls above the keyboard and the footer (main button) rides on top of it.
+ */
 export function Screen({ children, header, footer, scroll = true, edges = ['top'], contentStyle, onRefresh, refreshing = false, dark }: ScreenProps) {
+  const insets = useSafeAreaInsets();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: dark ? colors.ink : colors.paper }} edges={edges}>
       {header}
       {scroll ? (
-        <ScrollView
+        <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
+          bottomOffset={footer ? 120 : 24}
           contentContainerStyle={[{ padding: screenPadding, paddingBottom: 32, gap: 24 }, contentStyle]}
           refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.ink2} /> : undefined}
         >
           {children}
-        </ScrollView>
+        </KeyboardAwareScrollView>
       ) : (
         <View style={[{ flex: 1 }, contentStyle]}>{children}</View>
       )}
-      {footer}
+      {footer ? <KeyboardStickyView offset={{ closed: 0, opened: Math.max(insets.bottom, 16) }}>{footer}</KeyboardStickyView> : null}
     </SafeAreaView>
   );
 }

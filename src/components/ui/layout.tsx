@@ -9,6 +9,7 @@ import { colors, radius, screenPadding } from '@/theme/tokens';
 
 import { DirectionalIcon } from './icons';
 import { PressableScale } from './PressableScale';
+import { InSheetContext } from './sheetContext';
 import { Text } from './Text';
 
 // ---------- IconButton (44 circle, white, line border) ----------
@@ -127,6 +128,9 @@ export const Sheet = forwardRef<BottomSheetModal, SheetProps>(function Sheet({ c
       ref={ref}
       onDismiss={onDismiss}
       enableDynamicSizing
+      keyboardBehavior="interactive"
+      keyboardBlurBehavior="restore"
+      android_keyboardInputMode="adjustResize"
       backgroundStyle={{ backgroundColor: colors.paper, borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet }}
       handleIndicatorStyle={{ backgroundColor: colors.lineStrong, width: 40, height: 5 }}
       backdropComponent={(props) => (
@@ -134,8 +138,10 @@ export const Sheet = forwardRef<BottomSheetModal, SheetProps>(function Sheet({ c
       )}
     >
       <BottomSheetView style={{ paddingHorizontal: screenPadding, paddingBottom: insets.bottom + 20, gap: 14 }}>
-        {title ? <Text variant="heading">{title}</Text> : null}
-        {children}
+        <InSheetContext.Provider value>
+          {title ? <Text variant="heading">{title}</Text> : null}
+          {children}
+        </InSheetContext.Provider>
       </BottomSheetView>
     </BottomSheetModal>
   );

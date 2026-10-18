@@ -82,3 +82,14 @@ export function must<T>(res: { data: T | null; error: unknown }): T {
   if (res.error) throw res.error;
   return res.data as T;
 }
+
+let channelSeq = 0;
+/**
+ * Realtime channel with a name unique to this subscription. supabase-js reuses a channel with the same
+ * name, so two screens watching the same booking (booking + chat in the stack) would crash with
+ * "cannot add postgres_changes callbacks after subscribe()".
+ */
+export function uniqueChannel(name: string) {
+  channelSeq += 1;
+  return supabase.channel(`${name}:${channelSeq}`);
+}

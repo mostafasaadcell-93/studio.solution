@@ -1,6 +1,7 @@
+import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { ChevronDown, Search, X, type LucideIcon } from 'lucide-react-native';
 import { forwardRef, useState } from 'react';
-import { TextInput, View, type TextInputProps } from 'react-native';
+import { Platform, TextInput, View, type TextInputProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useLanguage } from '@/i18n';
@@ -8,6 +9,7 @@ import { colors, radius } from '@/theme/tokens';
 import { textStyle } from '@/theme/typography';
 
 import { PressableScale } from './PressableScale';
+import { useInSheet } from './sheetContext';
 import { Text } from './Text';
 
 type FieldProps = Omit<TextInputProps, 'style'> & {
@@ -28,6 +30,8 @@ export const TextField = forwardRef<TextInput, FieldProps>(function TextField(
   ref,
 ) {
   const [focused, setFocused] = useState(false);
+  // Same props; the sheet version tells the bottom sheet to move above the keyboard (phones only).
+  const Input = (useInSheet() && Platform.OS !== 'web' ? BottomSheetTextInput : TextInput) as typeof TextInput;
   const { isArabic } = useLanguage();
   const borderColor = error ? colors.danger : focused ? colors.ink : colors.line;
 
@@ -54,7 +58,7 @@ export const TextField = forwardRef<TextInput, FieldProps>(function TextField(
               {prefix}
             </Text>
           ) : null}
-          <TextInput
+          <Input
             ref={ref}
             {...rest}
             value={value}
