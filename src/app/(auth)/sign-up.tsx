@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import * as Linking from 'expo-linking';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -41,7 +42,8 @@ export default function SignUp() {
     const { data, error } = await supabase.auth.signUp({
       email: v.email.trim().toLowerCase(),
       password: v.password,
-      options: { data: { role, full_name: v.fullName.trim(), phone: toE164(v.phone), locale: language } },
+      // When "Confirm email" is on, the email link opens the app (see SETUP.md).
+      options: { emailRedirectTo: Linking.createURL('/'), data: { role, full_name: v.fullName.trim(), phone: toE164(v.phone), locale: language } },
     });
     if (error) {
       setServerError(errorMessage(error, t));

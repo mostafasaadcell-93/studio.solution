@@ -26,6 +26,13 @@ Time needed: about 45 minutes the first time.
 4. For testing, turn off email confirmation so sign-up logs you in immediately:
    **Authentication → Sign In / Providers → Email → turn off "Confirm email"**. (Turn it back on before launch.)
 5. **Database → Extensions**: enable **pg_cron** and **pg_net**.
+6. **Authentication → URL Configuration** (so "forgot password" and email links open the app):
+   - **Site URL**: `creativehub://`
+   - **Redirect URLs** → add all three: `creativehub://**`, `exp://**` (Expo Go while testing), `http://localhost:8081/**` (browser)
+7. **Authentication → Email Templates**: paste our branded English/Arabic emails (they switch language automatically):
+   - *Confirm signup* ← `supabase/templates/confirmation.html` · Subject: `Confirm your email · أكّد بريدك`
+   - *Reset password* ← `supabase/templates/recovery.html` · Subject: `Reset your password · إعادة تعيين كلمة المرور`
+   - *Change email address* ← `supabase/templates/email_change.html` · Subject: `Confirm your new email · أكّد بريدك الجديد`
 
 ## 3. Set up the project on your computer
 
@@ -52,7 +59,7 @@ npx supabase link --project-ref YOUR-PROJECT-REF
 npx supabase db push
 ```
 `YOUR-PROJECT-REF` is the part of the URL before `.supabase.co`.
-`db push` creates every table, rule, function and storage bucket (12 migrations).
+`db push` creates every table, rule, function and storage bucket (13 migrations).
 
 Then set the server secrets and deploy the functions:
 ```
@@ -152,12 +159,27 @@ The Whish code is written and tested (see `docs/PAYMENTS.md` §2b). You only nee
 ## 7. Before launch (checklist)
 
 - [ ] Lawyer reviews the Terms/Privacy drafts (`src/features/legal/content.ts`) and the escrow model.
-- [ ] Supabase **Pro** plan (daily backups). Email confirmation **on**. Custom SMTP for emails.
+- [ ] Supabase **Pro** plan (daily backups). Email confirmation **on**. Custom SMTP for emails (Supabase's built-in sender only allows a few emails per hour), e.g. Resend or Brevo: **Authentication → SMTP Settings**.
+- [ ] Run the security check against your **test** project: `npm run check:security` (must say `0 failed`).
 - [ ] `allow_mock_payments = false`, `payment_provider = whish`, real $1 test payment done.
 - [ ] Run `npm run seed:delete` to remove demo users.
-- [ ] App icon + splash (`assets/images/`), store screenshots, store texts in English and Arabic.
+- [x] App icon + splash (`assets/images/`). Store texts and screenshots: `docs/STORE_LISTING.md` + the store kit zip.
 - [ ] `eas build --profile production` for iOS and Android, then `eas submit`.
 - [ ] Support email in the legal texts.
+
+## 8. Put the admin panel and legal pages online (Vercel)
+
+The web version of the app gives you the **admin panel** (`/admin`) and the public **privacy/terms pages**
+the stores ask for. `vercel.json` is already set up.
+
+1. Push the project to GitHub (private repo). `.env` and `.env.local` are ignored, so no keys get uploaded.
+2. vercel.com → **Add New → Project** → import the repo.
+3. **Environment Variables**: add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` (the same two from `.env`, nothing else).
+4. Deploy. You get `https://creative-hub-xxx.vercel.app` (add your own domain later in Vercel → Domains).
+5. Supabase → **Authentication → URL Configuration → Redirect URLs**: add `https://YOUR-SITE/**`.
+6. If you use real Whish payments from the browser too: `npx supabase secrets set APP_WEB_ORIGINS=https://YOUR-SITE,http://localhost:8081`.
+
+Store links: privacy `https://YOUR-SITE/legal/privacy`, terms `https://YOUR-SITE/legal/terms`. Admin: `https://YOUR-SITE/admin`.
 
 ## Commands
 
@@ -169,6 +191,7 @@ The Whish code is written and tested (see `docs/PAYMENTS.md` §2b). You only nee
 | `npm run test:db` | Database money tests (needs a local Postgres; see `supabase/tests/run.sh`) |
 | `npm run seed:demo` / `npm run seed:delete` | Add / remove demo data |
 | `npm run push:strings` | Copy notification texts to the push function |
+| `npm run check:security` | Logs in as demo users and tries ~100 attacks (needs demo data + test payments) |
 | `npm run db:types` | Regenerate database types after schema changes |
 
 ## If something breaks

@@ -51,7 +51,8 @@ export default function Verify() {
       const path = `${userId}/${kind}-${randomName()}`;
       await uploadImage('verification', path, res.assets[0].uri, 1600);
       const old = docs.filter((d) => d.kind === kind);
-      if (old.length) {
+      // Approved creatives keep their old documents (admins re-check the new one).
+      if (old.length && q.data?.profile.verification_status !== 'approved') {
         await supabase.from('verification_documents').delete().in('id', old.map((d) => d.id));
         await supabase.storage.from('verification').remove(old.map((d) => d.storage_path));
       }

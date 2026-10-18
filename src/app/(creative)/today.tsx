@@ -186,8 +186,8 @@ function UrgentRequest({ r, clientName }: { r: RequestWithQuote; clientName: str
           r.work_mode === 'on_site' ? `${ref.cityName(r.city_id)}, ${ref.governorateName(r.governorate_id)}` : ref.projectName(r.project_type_id),
           r.work_mode === 'on_site' ? `${formatTime(r.start_time)} · ${t('common.hours', { count: r.hours ?? 0 })}` : t('request.quantityN', { count: r.deliverables?.quantity ?? 1 }),
           r.budget_min_usd || r.budget_max_usd ? `$${Number(r.budget_min_usd ?? 0).toLocaleString('en-US')}${r.budget_max_usd ? ` – ${Number(r.budget_max_usd).toLocaleString('en-US')}` : '+'}` : t('request.noBudget'),
-          t('today.questions', { count: r.question_ids.length }),
-        ].map((x, i) => (
+          r.question_ids.length ? t('today.questions', { count: r.question_ids.length }) : null,
+        ].filter(Boolean).map((x, i) => (
           <Text key={i} variant="caption" color="ink2" style={{ width: '50%' }}>{x}</Text>
         ))}
       </View>

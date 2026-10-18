@@ -176,6 +176,10 @@ export const STRINGS: Record<'en' | 'ar', Record<string, { title: string; body: 
     "new_message": {
       "title": "New message from {{name}}",
       "body": "Booking {{code}}. Open the chat to reply."
+    },
+    "admin_document_changed": {
+      "title": "ID document changed",
+      "body": "An approved creative uploaded a new ID document. Please re-check it."
     }
   },
   "ar": {
@@ -354,6 +358,10 @@ export const STRINGS: Record<'en' | 'ar', Record<string, { title: string; body: 
     "new_message": {
       "title": "رسالة جديدة من {{name}}",
       "body": "الحجز {{code}}. افتح الدردشة للرد."
+    },
+    "admin_document_changed": {
+      "title": "تغيّرت وثيقة الهوية",
+      "body": "رفع مبدع معتمد وثيقة هوية جديدة. يرجى مراجعتها."
     }
   }
 };

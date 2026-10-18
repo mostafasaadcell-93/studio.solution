@@ -1,6 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Calendar, ChevronLeft, Phone, Plus, Send, ShieldCheck } from 'lucide-react-native';
+import type { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { Calendar, ChevronLeft, Flag, Phone, Plus, Send, ShieldCheck } from 'lucide-react-native';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Image, KeyboardAvoidingView, Linking, Platform, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,7 @@ import { Avatar, Button, DirectionalIcon, IconButton, PressableScale, Text } fro
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useBooking, useMessages, usePeople } from '@/features/market/api';
 import { jobTitle } from '@/features/market/format';
+import { ReportSheet } from '@/features/moderation/ReportSheet';
 import { useReference } from '@/features/reference/hooks';
 import { useLanguage } from '@/i18n';
 import { daysUntil, formatClock, formatDate } from '@/lib/dates';
@@ -40,6 +42,7 @@ export default function Chat() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const list = useRef<FlatList<Row>>(null);
+  const reportSheet = useRef<BottomSheetModal>(null);
 
   const lastIncoming = msgs.data?.filter((m) => m.sender_id && m.sender_id !== userId && !m.read_at).length ?? 0;
   useEffect(() => {
@@ -111,8 +114,10 @@ export default function Chat() {
           <Text variant="bodyStrong" numberOfLines={1}>{other?.display_name ?? ''}</Text>
           <Text variant="caption" color="ink2" numberOfLines={1}>{`${jobTitle(b, ref)} · ${formatDate(b.job_date)}`}</Text>
         </PressableScale>
+        <IconButton icon={Flag} size={40} accessibilityLabel={t('chat.report')} onPress={() => reportSheet.current?.present()} />
         <IconButton icon={Phone} accessibilityLabel={t('booking.call')} onPress={() => phone && Linking.openURL(`tel:${phone}`)} />
       </View>
+      {otherId ? <ReportSheet ref={reportSheet} targetUserId={otherId} reasons={['inappropriate', 'other']} context={`chat ${b.code}`} title={t('chat.report')} /> : null}
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <FlatList

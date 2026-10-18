@@ -18,13 +18,24 @@ import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { CrashScreen } from '@/components/app/CrashScreen';
+import { OfflineBanner } from '@/components/app/OfflineBanner';
 import { ToastProvider } from '@/components/ui';
 import { AuthProvider } from '@/features/auth/AuthProvider';
+import { useAuthDeepLinks } from '@/features/auth/useAuthDeepLinks';
 import { PushManager } from '@/features/push/PushManager';
 import { initLanguage } from '@/i18n';
 import { colors } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+/** A crash in any screen shows a friendly retry screen instead of a blank one. */
+export const ErrorBoundary = CrashScreen;
+
+function AuthLinks() {
+  useAuthDeepLinks();
+  return null;
+}
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -63,9 +74,11 @@ export default function RootLayout() {
               <StatusBar style="dark" />
               <AuthProvider>
                 <PushManager />
+                <AuthLinks />
                 <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
                   <Stack.Screen name="location-picker" options={{ presentation: 'modal' }} />
                 </Stack>
+                <OfflineBanner />
               </AuthProvider>
             </ToastProvider>
           </BottomSheetModalProvider>

@@ -27,7 +27,7 @@ export function useMyCreative() {
         supabase.from('portfolio_items').select('*').eq('creative_id', userId!).order('sort').order('created_at'),
         supabase.from('packages').select('*').eq('creative_id', userId!).order('sort').order('created_at'),
         supabase.from('private_contacts').select('*').eq('user_id', userId!).maybeSingle(),
-        supabase.from('verification_documents').select('id,kind,storage_path').eq('creative_id', userId!),
+        supabase.from('verification_documents').select('id,kind,storage_path').eq('creative_id', userId!).order('created_at', { ascending: false }),
       ]);
       const contact = must(ct) as { phone_e164: string | null; whish_phone_e164: string | null } | null;
       return {

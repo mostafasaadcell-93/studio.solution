@@ -16,6 +16,9 @@ and **pay only inside the app**: 30% deposit, 70% balance, money held in escrow,
 | Database: all tables + row-level security, double-entry ledger, every money rule as server functions, contact-sharing filter, scheduled jobs | ✅ tested (`supabase/tests`) |
 | Payments | ✅ test payments (mock). ✅ Whish code written + tested against a fake Whish server; needs your merchant credentials (SETUP.md §6) |
 | Push notifications | ✅ code ready; needs an EAS build + one Supabase webhook (SETUP.md) |
+| Security | ✅ `npm run check:security`: ~100 attacks through the public API (other users' data, self-promotion, fake payments, admin functions, contact-filter bypass), all refused |
+| Auth emails | ✅ password reset + email confirmation open the app; branded English/Arabic templates in `supabase/templates/` |
+| Store | ✅ listing texts EN/AR, privacy answers, reviewer notes: `docs/STORE_LISTING.md` (screenshots in the store kit zip) |
 | Legal texts | ⚠️ drafts in `src/features/legal/content.ts`, need a lawyer |
 
 ## Project map

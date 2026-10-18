@@ -1,9 +1,10 @@
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Screen } from '@/components/app/Screen';
-import { BottomBar, Button, Notice, ScreenHeader, TextField } from '@/components/ui';
+import { LoadingState, Screen } from '@/components/app/Screen';
+import { BottomBar, Button, Notice, ScreenHeader, Text, TextField } from '@/components/ui';
+import { useAuth } from '@/features/auth/AuthProvider';
 import { errorMessage } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
 
@@ -13,6 +14,33 @@ export default function ResetPassword() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { expired } = useLocalSearchParams<{ expired?: string }>();
+  const { session, loading: authLoading } = useAuth();
+  // On phones the app signs in from the link a moment after this screen opens.
+  const [waited, setWaited] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setWaited(true), 4000);
+    return () => clearTimeout(id);
+  }, []);
+
+  if (!expired && !session && (authLoading || !waited)) {
+    return (
+      <Screen header={<ScreenHeader title={t('auth.newPasswordTitle')} />}>
+        <Text variant="body" color="ink2">{t('auth.checkingLink')}</Text>
+        <LoadingState rows={1} />
+      </Screen>
+    );
+  }
+
+  // The email link signs the user in for this one step. No session = the link was used or expired.
+  if (expired || (!authLoading && !session)) {
+    return (
+      <Screen header={<ScreenHeader title={t('auth.newPasswordTitle')} onBack={() => router.replace('/sign-in')} />}>
+        <Notice tone="warning" title={t('auth.linkExpiredTitle')} body={t('auth.linkExpiredBody')} />
+        <Button label={t('auth.newLink')} fullWidth onPress={() => router.replace('/forgot-password')} />
+      </Screen>
+    );
+  }
 
   const submit = async () => {
     setLoading(true);

@@ -219,7 +219,11 @@
     "errEmail": "Enter a valid email",
     "errPassword": "Use at least 8 characters",
     "errPhone": "Enter a Lebanese number, e.g. 71 234 567",
-    "errTerms": "Please accept to continue"
+    "errTerms": "Please accept to continue",
+    "linkExpiredTitle": "This link has expired",
+    "linkExpiredBody": "Email links work once and for one hour. Ask for a new one.",
+    "newLink": "Send me a new link",
+    "checkingLink": "Opening your link…"
   },
   "location": {
     "title_event": "Where’s your event?",
@@ -729,7 +733,8 @@
     "payInApp": "Pay in the app to stay protected",
     "pay": "Pay",
     "emptyTitle": "No conversations yet",
-    "emptyBody": "Chat opens once a deposit is paid."
+    "emptyBody": "Chat opens once a deposit is paid.",
+    "report": "Report this chat"
   },
   "system": {
     "deposit_paid": "Deposit paid. Chat and phone numbers are now unlocked.",
@@ -922,6 +927,10 @@
     "new_message": {
       "title": "New message from {{name}}",
       "body": "Booking {{code}}. Open the chat to reply."
+    },
+    "admin_document_changed": {
+      "title": "ID document changed",
+      "body": "An approved creative uploaded a new ID document. Please re-check it."
     }
   },
   "account": {
@@ -1259,5 +1268,14 @@
   "badges": {
     "topRated": "Top rated",
     "fastReply": "Fast reply"
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "body": "Sorry about that. Your bookings and payments are safe. Try again, or go back to the start.",
+    "retry": "Try again",
+    "home": "Go to home"
+  },
+  "offline": {
+    "banner": "You're offline. We'll update when you're back online."
   }
 }

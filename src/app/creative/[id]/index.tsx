@@ -10,18 +10,19 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { LockNotice, Photo, Rating, replyTimeLabel } from '@/components/app/bits';
 import { ErrorState, LoadingState } from '@/components/app/Screen';
 import {
-  Avatar, BottomBar, Button, Card, Chip, Divider, IconButton, Notice, PressableScale, Segmented, Sheet, Text, TextField, VerifiedBadge, useToast,
+  Avatar, BottomBar, Button, Card, Divider, IconButton, Notice, PressableScale, Segmented, Sheet, Text, VerifiedBadge, useToast,
 } from '@/components/ui';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { ContactSafeTextField, useContactFilter } from '@/components/app/ContactSafeTextField';
 import { badgeLabels } from '@/features/market/badges';
+import { ReportSheet } from '@/features/moderation/ReportSheet';
 import { useCreativePublic, useFavorites, usePeople, useToggleFavorite, type CreativePublic } from '@/features/market/api';
 import { useReference } from '@/features/reference/hooks';
 import { formatDate } from '@/lib/dates';
 import { errorMessage } from '@/lib/errors';
 import { formatUsd } from '@/lib/money';
 import { publicUrl } from '@/lib/storage';
-import { rpc, supabase } from '@/lib/supabase';
+import { rpc } from '@/lib/supabase';
 import type { Review } from '@/lib/types';
 import { colors, radius } from '@/theme/tokens';
 
@@ -297,12 +298,7 @@ function ReplyForm({ review, creativeId, onDone }: { review: Review; creativeId:
 function AboutTab({ c, canReport }: { c: CreativePublic; canReport: boolean }) {
   const { t } = useTranslation();
   const ref = useReference();
-  const toast = useToast();
-  const { userId } = useAuth();
   const sheet = useRef<BottomSheetModal>(null);
-  const [reason, setReason] = useState<'contact_in_photos' | 'fake_profile' | 'inappropriate' | 'other'>('contact_in_photos');
-  const [details, setDetails] = useState('');
-  const [sending, setSending] = useState(false);
   const p = c.profile;
   return (
     <View style={{ gap: 14 }}>
@@ -320,26 +316,7 @@ function AboutTab({ c, canReport }: { c: CreativePublic; canReport: boolean }) {
           <Text variant="label" color="danger">{t('profile.report')}</Text>
         </PressableScale>
       ) : null}
-      <Sheet ref={sheet} title={t('profile.report')}>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {(['contact_in_photos', 'fake_profile', 'inappropriate', 'other'] as const).map((r) => (
-            <Chip key={r} compact label={t(`report.${r}`)} selected={reason === r} onPress={() => setReason(r)} />
-          ))}
-        </View>
-        <TextField label={t('report.details')} value={details} onChangeText={setDetails} multiline maxLength={500} />
-        <Button
-          label={t('report.send')}
-          fullWidth
-          loading={sending}
-          onPress={async () => {
-            setSending(true);
-            const { error } = await supabase.from('reports').insert({ reporter_id: userId!, target_user_id: c.id, reason, details: details.trim() });
-            setSending(false);
-            sheet.current?.dismiss();
-            toast.show(error ? errorMessage(error, t) : t('report.thanks'));
-          }}
-        />
-      </Sheet>
+      {canReport ? <ReportSheet ref={sheet} targetUserId={c.id} /> : null}
     </View>
   );
 }
