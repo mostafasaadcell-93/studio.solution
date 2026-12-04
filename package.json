@@ -68,7 +68,7 @@
     "vitest": "^5.0.3"
   },
   "scripts": {
-    "start": "expo start",
+    "start": "expo start --go",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
@@ -82,7 +82,8 @@
     "seed:delete": "node scripts/seed-demo.mjs --delete",
     "build:reference": "node scripts/build-reference-migration.mjs",
     "check:security": "node scripts/security-check.mjs",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "start:dev-build": "expo start --dev-client"
   },
   "private": true
 }

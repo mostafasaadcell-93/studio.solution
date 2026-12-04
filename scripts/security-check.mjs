@@ -9,7 +9,8 @@ import { readFileSync } from 'node:fs';
 
 const env = Object.fromEntries(
   readFileSync(new URL('../.env', import.meta.url), 'utf8')
-    .split('\n')
+    .replace(/^\uFEFF/, '')
+    .split(/\r?\n/)
     .filter((l) => l.includes('=') && !l.trim().startsWith('#'))
     .map((l) => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]),
 );

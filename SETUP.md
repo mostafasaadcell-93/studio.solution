@@ -59,7 +59,7 @@ npx supabase link --project-ref YOUR-PROJECT-REF
 npx supabase db push
 ```
 `YOUR-PROJECT-REF` is the part of the URL before `.supabase.co`.
-`db push` creates every table, rule, function and storage bucket (13 migrations).
+`db push` creates every table, rule, function and storage bucket (15 migrations).
 
 Then set the server secrets and deploy the functions:
 ```
@@ -91,8 +91,9 @@ Remove the demo data any time with `npm run seed:delete`.
 ## 5. Run the app
 
 ```
-npx expo start
+npx expo start --go
 ```
+(`--go` = open in **Expo Go**. Without it, the QR code is for a custom build. If you forget it, press `s` in that window to switch.)
 - **Phone**: scan the QR code with Expo Go (Android) or the Camera app (iPhone). Phone and PC must be on the same Wi-Fi.
 - **Browser**: press `w`. The **admin panel** is at `http://localhost:8081/admin` (log in as the admin first).
 

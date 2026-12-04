@@ -13,15 +13,17 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 for (const f of ['.env.local', '.env']) {
   if (!existsSync(join(root, f))) continue;
-  for (const line of readFileSync(join(root, f), 'utf8').split('\n')) {
-    const m = /^([A-Z_]+)=(.*)$/.exec(line.trim());
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+  // Tolerates Windows Notepad quirks: BOM, CRLF, spaces around "=", quotes.
+  for (const line of readFileSync(join(root, f), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
+    const m = /^([A-Z_]+)\s*=\s*(.*)$/.exec(line.trim());
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, '');
   }
 }
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim().replace(/\/(rest|auth)\/v1\/?$/, '').replace(/\/+$/, '');
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !serviceKey) {
-  console.error('Missing EXPO_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in .env.local');
+  console.error('Missing ' + [!url && 'EXPO_PUBLIC_SUPABASE_URL (in .env)', !serviceKey && 'SUPABASE_SERVICE_ROLE_KEY (in .env.local)'].filter(Boolean).join(' and '));
+  console.error('Files found: ' + ['.env', '.env.local'].map((f) => `${f}=${existsSync(join(root, f)) ? 'yes' : 'NO'}`).join(', '));
   process.exit(1);
 }
 const db = createClient(url, serviceKey, { auth: { persistSession: false } });
