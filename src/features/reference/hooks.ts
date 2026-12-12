@@ -3,12 +3,13 @@ import { useCallback, useMemo } from 'react';
 
 import { useLanguage } from '@/i18n';
 import { must, supabase } from '@/lib/supabase';
-import type { Category, City, Governorate, NamedType, PresetQuestion } from '@/lib/types';
+import type { Category, City, Governorate, NamedType, PresetQuestion, Specialty } from '@/lib/types';
 
 type Reference = {
   governorates: Governorate[];
   cities: City[];
   categories: Category[];
+  specialties: Specialty[];
   questions: PresetQuestion[];
   eventTypes: NamedType[];
   projectTypes: NamedType[];
@@ -21,7 +22,7 @@ export function useReference() {
     queryKey: ['reference'],
     staleTime: 60 * 60 * 1000,
     queryFn: async (): Promise<Reference> => {
-      const [g, c, cat, qs, ev, pr, st] = await Promise.all([
+      const [g, c, cat, qs, ev, pr, st, sp] = await Promise.all([
         supabase.from('governorates').select('*').order('sort'),
         supabase.from('cities').select('*').order('sort'),
         supabase.from('categories').select('*').order('sort'),
@@ -29,6 +30,7 @@ export function useReference() {
         supabase.from('event_types').select('*').order('sort'),
         supabase.from('project_types').select('*').order('sort'),
         supabase.from('platform_settings').select('key,value'),
+        supabase.from('specialties').select('*').order('sort'),
       ]);
       const settings: Reference['settings'] = {};
       for (const row of (st.data ?? []) as { key: string; value: number | string | boolean }[]) settings[row.key] = row.value;
@@ -36,6 +38,8 @@ export function useReference() {
         governorates: must(g) as Governorate[],
         cities: must(c) as City[],
         categories: must(cat) as Category[],
+        // Empty until the specialties migration is applied (the app works without it).
+        specialties: sp.error ? [] : ((sp.data ?? []) as Specialty[]),
         questions: must(qs) as PresetQuestion[],
         eventTypes: must(ev) as NamedType[],
         projectTypes: must(pr) as NamedType[],
@@ -57,6 +61,7 @@ export function useReference() {
     const cities = byId(data?.cities);
     const govs = byId(data?.governorates);
     const cats = byId(data?.categories);
+    const specs = byId(data?.specialties);
     const qs = byId(data?.questions);
     const events = byId(data?.eventTypes);
     const projects = byId(data?.projectTypes);
@@ -70,6 +75,9 @@ export function useReference() {
       cityName: (id?: string | null) => name(id ? cities.get(id) : undefined),
       governorateName: (id?: string | null) => name(id ? govs.get(id) : undefined),
       categoryName: (id?: string | null) => name(id ? cats.get(id) : undefined),
+      specialty: (id?: string | null) => (id ? specs.get(id) : undefined),
+      specialtyName: (id?: string | null) => name(id ? specs.get(id) : undefined),
+      specialtiesOf: (categoryId?: string | null) => (categoryId ? (data?.specialties ?? []).filter((s) => s.category_id === categoryId) : []),
       categoryShort: (id?: string | null) => {
         const c = id ? cats.get(id) : undefined;
         return c ? (isArabic ? c.short_ar : c.short_en) : '';

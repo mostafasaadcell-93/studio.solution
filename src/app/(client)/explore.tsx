@@ -60,7 +60,7 @@ export default function Explore() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} style={{ marginHorizontal: -20 }}>
           <View style={{ width: 12 }} />
           <FilterChip label={t('explore.filters')} count={activeCount || undefined} icon={SlidersHorizontal} filled onPress={() => filtersRef.current?.present()} />
-          <FilterChip label={filters.category ? ref.categoryShort(filters.category) : t('explore.category')} active={!!filters.category} onPress={() => filtersRef.current?.present()} />
+          <FilterChip label={filters.specialty ? ref.specialtyName(filters.specialty) : filters.category ? ref.categoryShort(filters.category) : t('explore.category')} active={!!filters.category} onPress={() => filtersRef.current?.present()} />
           <FilterChip label={filters.governorate ? ref.governorateName(filters.governorate) : t('explore.area')} active={!!filters.governorate} onPress={() => openArea({ gov: filters.governorate, travel: true, title: 'event' })} />
           <FilterChip label={filters.date ? formatDate(filters.date) : t('explore.date')} active={!!filters.date} onPress={() => filtersRef.current?.present()} />
           <FilterChip label={t('explore.price')} active={filters.minPrice != null || filters.maxPrice != null} onPress={() => filtersRef.current?.present()} />
@@ -99,7 +99,7 @@ export default function Explore() {
           onRefresh={() => search.refetch()}
           renderItem={({ item }) => (
             <CreativeCard
-              creative={toCard(item, ref, t, { saved: favs?.has(item.id), date: filters.date, governorate: filters.governorate })}
+              creative={toCard(item, ref, t, { saved: favs?.has(item.id), date: filters.date, governorate: filters.governorate, specialty: filters.specialty })}
               onPress={() => router.push({ pathname: '/creative/[id]', params: { id: item.id, date: filters.date ?? '', event: eventType ?? '' } })}
               onToggleSave={() => toggleFav.mutate({ id: item.id, saved: !!favs?.has(item.id) })}
             />
@@ -148,12 +148,23 @@ function FiltersForm({ onDone }: { onDone: () => void }) {
       <View style={{ gap: 8 }}>
         <Text variant="overline" color="ink3">{t('explore.category')}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          <Chip compact label={t('explore.all')} selected={!filters.category} onPress={() => set({ category: null })} />
+          <Chip compact label={t('explore.all')} selected={!filters.category} onPress={() => set({ category: null, specialty: null })} />
           {(ref.ref?.categories ?? []).map((c) => (
-            <Chip key={c.id} compact label={ref.categoryShort(c.id)} selected={filters.category === c.id} onPress={() => set({ category: c.id })} />
+            <Chip key={c.id} compact label={ref.categoryShort(c.id)} selected={filters.category === c.id} onPress={() => set({ category: c.id, specialty: null })} />
           ))}
         </View>
       </View>
+      {filters.category && ref.specialtiesOf(filters.category).length ? (
+        <View style={{ gap: 8 }}>
+          <Text variant="overline" color="ink3">{t('explore.specialty')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            <Chip compact label={t('explore.anySpecialty')} selected={!filters.specialty} onPress={() => set({ specialty: null })} />
+            {ref.specialtiesOf(filters.category).map((s) => (
+              <Chip key={s.id} compact label={ref.name(s)} selected={filters.specialty === s.id} onPress={() => set({ specialty: s.id })} />
+            ))}
+          </View>
+        </View>
+      ) : null}
       <View style={{ gap: 8 }}>
         <Text variant="overline" color="ink3">{t('explore.area')}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>

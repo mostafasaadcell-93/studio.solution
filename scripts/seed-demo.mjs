@@ -31,6 +31,22 @@ const PASSWORD = process.env.DEMO_PASSWORD || 'demo-pass-123';
 
 const photos = ['gold', 'rose', 'sea', 'dusk', 'night', 'olive', 'ivory', 'studio'].flatMap((n) => [`${n}-l.jpg`, `${n}-p.jpg`]);
 
+// Specialties per demo creative (same order as `creatives`). Skipped if the specialties tables aren't there yet.
+const demoSpecialties = [
+  ['photographer.event_photographer', 'photographer.portrait_photographer'],
+  ['videographer.wedding_videographer', 'videographer.event_videographer', 'photographer.event_photographer'],
+  ['drone.drone_pilot_and_operator', 'drone.aerial_cinematographer', 'drone.real_estate_drone_operator'],
+  ['designer.brand_identity_and_logo_designer', 'designer.graphic_designer', 'designer.packaging_designer'],
+  ['editor.video_editor', 'editor.reels_and_tiktok_editor', 'editor.wedding_and_event_editor'],
+  ['content_creator.content_creator', 'content_creator.ugc_creator_user_generated_content'],
+  ['filmmaker.film_director', 'videographer.music_video_videographer', 'videographer.commercial_videographer'],
+  ['photographer.portrait_photographer', 'photographer.event_photographer'],
+  ['motion.motion_designer_and_motion_graphics_artist', 'motion.2d_animator', 'motion.logo_animator'],
+  ['videographer.event_videographer', 'videographer.live_event_videographer'],
+  ['photographer.product_photographer', 'photographer.food_photographer', 'content_creator.content_creator'],
+  ['designer.social_media_designer', 'editor.reels_and_tiktok_editor'],
+];
+
 const creatives = [
   ['Karim Haddad', 'Wedding & event photographer', ['photographer'], 'batroun', ['north', 'mount-lebanon', 'keserwan-jbeil'], 900],
   ['Maya Khoury', 'Photo & video for weddings', ['videographer', 'photographer'], 'achrafieh', ['beirut', 'mount-lebanon'], 650],
@@ -87,6 +103,10 @@ async function seed() {
       languages: i % 2 ? ['arabic', 'english'] : ['arabic', 'english', 'french'],
     }).eq('user_id', id);
     for (const [k, c] of cats.entries()) await db.from('creative_categories').insert({ creative_id: id, category_id: c, sort: k });
+    for (const sp of demoSpecialties[i] ?? []) {
+      const { error } = await db.from('creative_specialties').insert({ creative_id: id, specialty_id: sp });
+      if (error && !/specialt/i.test(error.message)) console.warn(`  specialty ${sp}: ${error.message}`);
+    }
     for (let k = 0; k < 8; k++) {
       const file = photos[(i * 3 + k) % photos.length];
       const path = `${id}/demo-${k}.jpg`;

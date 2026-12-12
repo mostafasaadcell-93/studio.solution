@@ -25,7 +25,7 @@ export default function EditProfile() {
       <Card padded={false}>
         <MenuRow icon={User} label={t('wizard.basicsTitle')} onPress={() => go('basics')} />
         <Divider />
-        <MenuRow icon={LayoutGrid} label={t('wizard.categoriesTitle')} onPress={() => go('categories')} />
+        <MenuRow icon={LayoutGrid} label={t('wizard.categoriesAndSpecialties')} onPress={() => go('categories')} />
         <Divider />
         <MenuRow icon={MapPin} label={t('wizard.areasTitle')} onPress={() => go('areas')} />
         <Divider />

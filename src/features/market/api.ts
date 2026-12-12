@@ -31,6 +31,8 @@ export function usePeople(ids: (string | null | undefined)[]) {
 
 export type SearchFilters = {
   category?: string | null;
+  /** A specialty inside the category, e.g. photographer.food_photographer. */
+  specialty?: string | null;
   governorate?: string | null;
   date?: string | null;
   minPrice?: number | null;
@@ -45,13 +47,20 @@ export type SearchFilters = {
 
 const PAGE = 20;
 
+/** null = not tried yet. */
+let searchV2: boolean | null = null;
+const isMissingFunction = (e: unknown) => {
+  const err = e as { code?: string; message?: string };
+  return err?.code === 'PGRST202' || err?.code === '42883' || /search_creatives_v2/.test(err?.message ?? '');
+};
+
 export function useSearch(f: SearchFilters, enabled = true) {
   return useInfiniteQuery({
     queryKey: ['search', f],
     enabled,
     initialPageParam: 0,
-    queryFn: ({ pageParam }) =>
-      rpc<SearchResult[]>('search_creatives', {
+    queryFn: async ({ pageParam }) => {
+      const args = {
         p_category: f.category ?? null,
         p_governorate: f.governorate ?? null,
         p_date: f.date ?? null,
@@ -64,7 +73,21 @@ export function useSearch(f: SearchFilters, enabled = true) {
         p_limit: PAGE,
         p_offset: pageParam,
         p_ids: f.ids ?? null,
-      }),
+      };
+      // v2 adds specialties. Databases without the Dec 2026 migration only have v1:
+      // fall back to it (the specialty filter is then hidden, since there are no specialties).
+      if (searchV2 !== false) {
+        try {
+          const rows = await rpc<SearchResult[]>('search_creatives_v2', { ...args, p_specialty: f.specialty ?? null });
+          searchV2 = true;
+          return rows;
+        } catch (e) {
+          if (searchV2 === true || !isMissingFunction(e)) throw e;
+          searchV2 = false;
+        }
+      }
+      return rpc<SearchResult[]>('search_creatives', args);
+    },
     getNextPageParam: (last, all) => (last.length === PAGE ? all.length * PAGE : undefined),
   });
 }
@@ -75,6 +98,7 @@ export type CreativePublic = {
   avatar_path: string | null;
   profile: CreativeProfile;
   categories: string[];
+  specialties: string[];
   portfolio: PortfolioItem[];
   packages: Package[];
   reviews: Review[];
@@ -85,13 +109,14 @@ export function useCreativePublic(id: string | undefined) {
     queryKey: ['creative', id],
     enabled: !!id,
     queryFn: async (): Promise<CreativePublic> => {
-      const [p, pp, c, pf, pk, rv] = await Promise.all([
+      const [p, pp, c, pf, pk, rv, sp] = await Promise.all([
         supabase.from('creative_profiles').select('*').eq('user_id', id!).single(),
         supabase.from('public_profiles').select('id,display_name,avatar_path').eq('id', id!).single(),
         supabase.from('creative_categories').select('category_id').eq('creative_id', id!).order('sort'),
         supabase.from('portfolio_items').select('*').eq('creative_id', id!).order('sort').order('created_at'),
         supabase.from('packages').select('*').eq('creative_id', id!).eq('is_active', true).order('price_usd'),
         supabase.from('reviews').select('*').eq('creative_id', id!).order('created_at', { ascending: false }).limit(50),
+        supabase.from('creative_specialties').select('specialty_id').eq('creative_id', id!),
       ]);
       const person = must(pp) as { display_name: string; avatar_path: string | null };
       return {
@@ -100,6 +125,7 @@ export function useCreativePublic(id: string | undefined) {
         avatar_path: person.avatar_path,
         profile: must(p) as CreativeProfile,
         categories: (must(c) as { category_id: string }[]).map((x) => x.category_id),
+        specialties: sp.error ? [] : ((sp.data ?? []) as { specialty_id: string }[]).map((x) => x.specialty_id),
         portfolio: must(pf) as PortfolioItem[],
         packages: must(pk) as Package[],
         reviews: must(rv) as Review[],

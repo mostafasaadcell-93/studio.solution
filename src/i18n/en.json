@@ -173,7 +173,9 @@
     "INVALID_VALUE": "That value isn't allowed.",
     "DEV_ONLY": "Only available in test mode.",
     "ALREADY_REPLIED": "You already replied to this review.",
-    "CANNOT_CHANGE_SELF": "You can’t change your own account status."
+    "CANNOT_CHANGE_SELF": "You can’t change your own account status.",
+    "SPECIALTY_NOT_IN_CATEGORIES": "That specialty belongs to a category you don’t offer.",
+    "MAX_10_SPECIALTIES": "You can choose up to 10 specialties."
   },
   "contact": {
     "blocked": "Contact details can't be shared before booking. They unlock automatically after the deposit.",
@@ -339,7 +341,10 @@
     "rejectedTitle": "Your profile needs changes",
     "checkStatus": "Check status",
     "editProfile": "Edit profile",
-    "makeCover": "Make cover photo"
+    "makeCover": "Make cover photo",
+    "specialtiesTitle": "Your specialties",
+    "specialtiesBody": "Pick what you do best (up to {{max}}). Clients can find you by these. {{n}} selected.",
+    "categoriesAndSpecialties": "Categories & specialties"
   },
   "workMode": {
     "on_site": "On-site",
@@ -411,7 +416,9 @@
     "emptyTitle": "No creatives match",
     "emptyBody": "Try a wider area, another date or fewer filters.",
     "jobs_one": "{{count}} job",
-    "jobs_other": "{{count}} jobs"
+    "jobs_other": "{{count}} jobs",
+    "specialty": "Specialty",
+    "anySpecialty": "Any specialty"
   },
   "profile": {
     "share": "Share",
@@ -438,7 +445,8 @@
     "memberSince": "Member since",
     "report": "Report profile",
     "requestQuote": "Request a quote",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "specialties": "Specialties"
   },
   "report": {
     "contact_in_photos": "Contact info in photos",

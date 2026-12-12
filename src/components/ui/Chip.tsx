@@ -36,11 +36,12 @@ export function Chip({ label, selected = false, onPress, icon: Icon, checkWhenSe
         alignItems: 'center',
         gap: 6,
         alignSelf: 'flex-start',
+        maxWidth: '100%',
       }}
     >
       {selected && checkWhenSelected ? <Check size={15} color={fg} strokeWidth={2.2} /> : null}
       {Icon ? <Icon size={16} color={fg} strokeWidth={1.8} /> : null}
-      <Text variant="label" style={{ color: fg, fontFamily: selected ? 'PlusJakartaSans_700Bold' : undefined, fontSize: 13.5 }}>
+      <Text variant="label" numberOfLines={1} style={{ color: fg, fontFamily: selected ? 'PlusJakartaSans_700Bold' : undefined, fontSize: 13.5, flexShrink: 1 }}>
         {label}
       </Text>
     </PressableScale>

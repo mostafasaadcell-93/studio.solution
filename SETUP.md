@@ -59,7 +59,7 @@ npx supabase link --project-ref YOUR-PROJECT-REF
 npx supabase db push
 ```
 `YOUR-PROJECT-REF` is the part of the URL before `.supabase.co`.
-`db push` creates every table, rule, function and storage bucket (15 migrations).
+`db push` creates every table, rule, function and storage bucket (17 migrations).
 
 Then set the server secrets and deploy the functions:
 ```
@@ -87,6 +87,12 @@ update public.profiles set is_admin = true
 where id = (select id from auth.users where email = 'you@example.com');
 ```
 Remove the demo data any time with `npm run seed:delete`.
+
+**Already set up before December 2026? Turn on specialties:**
+Supabase → **SQL Editor** → **New query** → paste all of `supabase/manual/2026-12-specialties.sql` → **Run**.
+It adds the 6 new categories (PR, Marketing, Journalism, Advertising, Interior Design, AI Creator), about 230 specialties in English and Arabic, and gives the demo creatives a few each.
+Safe to run twice. It also marks the two migrations as done, so `db push` won't repeat them.
+Until you run it, the app still works; the specialty parts just stay hidden.
 
 ## 5. Run the app
 

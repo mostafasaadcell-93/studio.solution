@@ -11,3 +11,4 @@ for f in supabase/migrations/*.sql; do $P -d "$DB" -f "$f" >/dev/null 2>&1 || { 
 echo "migrations OK"
 $P -d "$DB" -f supabase/tests/contact_filter.test.sql 2>&1 | grep -E "NOTICE|ERROR|WARNING" || true
 $P -d "$DB" -f supabase/tests/money.test.sql 2>&1 | grep -E "NOTICE|ERROR|FAIL|PASSED" || true
+$P -d "$DB" -f supabase/tests/specialties.test.sql 2>&1 | grep -E "NOTICE|ERROR" || true

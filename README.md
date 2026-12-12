@@ -11,6 +11,7 @@ and **pay only inside the app**: 30% deposit, 70% balance, money held in escrow,
 | Area | Status |
 |---|---|
 | Client app: sign-up, area picker, Home, Explore + filters, creative profiles, request a quote (on-site & remote), quote review, deposit & balance payment, booking tracker, cancel (shows exact refund first), disputes, reviews, chat, notifications, saved creatives | ✅ |
+| Categories: 14 categories, each with specialties (≈230, EN/AR). Creatives pick up to 10; clients filter by them in Explore; shown on profiles and cards | ✅ |
 | Creative app: 7-step onboarding with verification, Today dashboard, Requests, send quote (live fee breakdown), calendar with day blocking, inbox, wallet & withdraw, edit profile | ✅ |
 | Admin panel (web, `/admin`): overview KPIs, bookings with ledger, disputes with split, verification queue, payouts, refunds, users & strikes, moderation, revenue CSV, platform settings | ✅ |
 | Database: all tables + row-level security, double-entry ledger, every money rule as server functions, contact-sharing filter, scheduled jobs | ✅ tested (`supabase/tests`) |

@@ -102,7 +102,13 @@ insert into public.categories (id, name_en, short_en, name_ar, short_ar, icon, w
   ('filmmaker', 'Filmmakers & directors', 'Film', 'صنّاع أفلام ومخرجون', 'أفلام', 'clapperboard', 'on_site', '5'),
   ('drone', 'Drone operators', 'Drone', 'مشغّلو درون', 'درون', 'drone', 'on_site', '6'),
   ('content_creator', 'Content creators', 'Content', 'صنّاع محتوى', 'محتوى', 'sparkles', 'on_site', '7'),
-  ('motion', 'Motion & animation', 'Motion', 'موشن ورسوم متحركة', 'موشن', 'play-circle', 'remote', '8')
+  ('motion', 'Motion & animation', 'Motion', 'موشن ورسوم متحركة', 'موشن', 'play-circle', 'remote', '8'),
+  ('public_relations', 'Public relations', 'PR', 'علاقات عامة', 'علاقات عامة', 'megaphone', 'remote', '9'),
+  ('marketing', 'Marketing', 'Marketing', 'تسويق', 'تسويق', 'trending-up', 'remote', '10'),
+  ('journalism', 'Journalism', 'Journalism', 'صحافة', 'صحافة', 'newspaper', 'on_site', '11'),
+  ('advertising', 'Advertising', 'Ads', 'إعلان', 'إعلانات', 'target', 'remote', '12'),
+  ('interior_design', 'Interior design', 'Interior', 'تصميم داخلي', 'ديكور', 'sofa', 'on_site', '13'),
+  ('ai_creator', 'AI creators', 'AI', 'مبدعو الذكاء الاصطناعي', 'ذكاء اصطناعي', 'bot', 'remote', '14')
 on conflict (id) do update set name_en = excluded.name_en, short_en = excluded.short_en, name_ar = excluded.name_ar, short_ar = excluded.short_ar, icon = excluded.icon, work_mode = excluded.work_mode, sort = excluded.sort;
 
 insert into public.preset_questions (id, category_id, text_en, text_ar, sort) values
@@ -142,7 +148,25 @@ insert into public.preset_questions (id, category_id, text_en, text_ar, sort) va
   ('motion_vo', 'motion', 'Is voice-over included?', 'هل التعليق الصوتي مشمول؟', '1'),
   ('motion_music', 'motion', 'Is licensed music included?', 'هل الموسيقى المرخّصة مشمولة؟', '2'),
   ('motion_revisions', 'motion', 'Are 2 or more revision rounds included?', 'هل جولتا تعديل أو أكثر مشمولتان؟', '3'),
-  ('motion_source', 'motion', 'Are project files included?', 'هل ملفات المشروع مشمولة؟', '4')
+  ('motion_source', 'motion', 'Are project files included?', 'هل ملفات المشروع مشمولة؟', '4'),
+  ('pr_media_list', 'public_relations', 'Do you have your own media and journalist contacts?', 'هل لديك علاقات خاصة مع وسائل الإعلام والصحفيين؟', '1'),
+  ('pr_press_release', 'public_relations', 'Is writing the press release included?', 'هل كتابة البيان الصحفي مشمولة؟', '2'),
+  ('pr_report', 'public_relations', 'Will I get a coverage report at the end?', 'هل سأحصل على تقرير بالتغطية في النهاية؟', '3'),
+  ('mkt_ad_budget', 'marketing', 'Is the ad budget included in your price or paid separately?', 'هل ميزانية الإعلانات ضمن سعرك أم تُدفع بشكل منفصل؟', '1'),
+  ('mkt_reports', 'marketing', 'How often will I get performance reports?', 'كل كم مرة سأحصل على تقارير الأداء؟', '2'),
+  ('mkt_platforms', 'marketing', 'Which platforms will you manage?', 'ما المنصات التي ستديرها؟', '3'),
+  ('jrn_publish', 'journalism', 'Where will the piece be published?', 'أين سيُنشر العمل؟', '1'),
+  ('jrn_equipment', 'journalism', 'Do you bring your own camera and audio equipment?', 'هل تحضر معدّات التصوير والصوت الخاصة بك؟', '2'),
+  ('jrn_revisions', 'journalism', 'Can I review the piece before it''s published?', 'هل يمكنني مراجعة العمل قبل نشره؟', '3'),
+  ('adv_ad_spend', 'advertising', 'Is the ad spend included in your price?', 'هل تكلفة عرض الإعلانات مشمولة في سعرك؟', '1'),
+  ('adv_creatives', 'advertising', 'Do you create the ad visuals and copy too?', 'هل تصمّم الإعلانات وتكتب نصوصها أيضًا؟', '2'),
+  ('adv_results', 'advertising', 'Which results will you track and report?', 'ما النتائج التي ستتابعها وتقدّم تقارير عنها؟', '3'),
+  ('int_site_visits', 'interior_design', 'How many site visits are included?', 'كم زيارة للموقع مشمولة؟', '1'),
+  ('int_3d', 'interior_design', 'Are 3D renders included?', 'هل التصاميم ثلاثية الأبعاد مشمولة؟', '2'),
+  ('int_execution', 'interior_design', 'Do you also supervise the execution?', 'هل تشرف على التنفيذ أيضًا؟', '3'),
+  ('ai_rights', 'ai_creator', 'Can I use the results commercially?', 'هل يمكنني استخدام النتائج تجاريًا؟', '1'),
+  ('ai_tools', 'ai_creator', 'Which AI tools do you use?', 'ما أدوات الذكاء الاصطناعي التي تستخدمها؟', '2'),
+  ('ai_revisions', 'ai_creator', 'How many revisions are included?', 'كم تعديلًا مشمولًا؟', '3')
 on conflict (id) do update set category_id = excluded.category_id, text_en = excluded.text_en, text_ar = excluded.text_ar, sort = excluded.sort;
 
 insert into public.event_types (id, name_en, name_ar, sort) values

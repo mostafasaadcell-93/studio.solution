@@ -177,7 +177,9 @@
     "INVALID_VALUE": "هذه القيمة غير مسموحة.",
     "DEV_ONLY": "متاح في وضع الاختبار فقط.",
     "ALREADY_REPLIED": "لقد رددت على هذا التقييم من قبل.",
-    "CANNOT_CHANGE_SELF": "لا يمكنك تغيير حالة حسابك بنفسك."
+    "CANNOT_CHANGE_SELF": "لا يمكنك تغيير حالة حسابك بنفسك.",
+    "SPECIALTY_NOT_IN_CATEGORIES": "هذا الاختصاص تابع لفئة لا تقدّمها.",
+    "MAX_10_SPECIALTIES": "يمكنك اختيار 10 اختصاصات كحدّ أقصى."
   },
   "contact": {
     "blocked": "لا يمكن مشاركة معلومات التواصل قبل الحجز. تُفتح تلقائيًا بعد دفع العربون.",
@@ -351,7 +353,10 @@
     "rejectedTitle": "يحتاج ملفك إلى تعديلات",
     "checkStatus": "تحقّق من الحالة",
     "editProfile": "تعديل الملف",
-    "makeCover": "اجعلها صورة الغلاف"
+    "makeCover": "اجعلها صورة الغلاف",
+    "specialtiesTitle": "اختصاصاتك",
+    "specialtiesBody": "اختر ما تتقنه أكثر (حتى {{max}}). يجدك العملاء من خلالها. المختار: {{n}}.",
+    "categoriesAndSpecialties": "الفئات والاختصاصات"
   },
   "workMode": {
     "on_site": "ميداني",
@@ -435,7 +440,9 @@
     "jobs_zero": "{{count}} عمل",
     "jobs_two": "{{count}} عمل",
     "jobs_few": "{{count}} أعمال",
-    "jobs_many": "{{count}} عملًا"
+    "jobs_many": "{{count}} عملًا",
+    "specialty": "الاختصاص",
+    "anySpecialty": "أي اختصاص"
   },
   "profile": {
     "share": "مشاركة",
@@ -470,7 +477,8 @@
     "years_one": "{{count}} سنوات",
     "years_two": "{{count}} سنوات",
     "years_few": "{{count}} سنوات",
-    "years_many": "{{count}} سنوات"
+    "years_many": "{{count}} سنوات",
+    "specialties": "الاختصاصات"
   },
   "report": {
     "contact_in_photos": "معلومات تواصل في الصور",

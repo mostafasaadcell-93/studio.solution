@@ -56,6 +56,7 @@ export type Category = {
   work_mode: WorkMode;
   sort: number;
 };
+export type Specialty = { id: string; category_id: string; name_en: string; name_ar: string; sort: number };
 export type PresetQuestion = { id: string; category_id: string; text_en: string; text_ar: string; sort: number };
 export type NamedType = { id: string; name_en: string; name_ar: string; sort: number };
 
@@ -250,6 +251,8 @@ export type SearchResult = {
   created_at: string;
   serves_area: boolean;
   total_count: number;
+  /** Only from search_creatives_v2 (databases with specialties). */
+  specialty_ids?: string[];
 };
 
 export type Wallet = {

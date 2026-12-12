@@ -119,6 +119,18 @@ export default function CreativeProfileScreen() {
             </View>
           ) : null}
 
+          {c.specialties.length ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }} accessibilityLabel={t('profile.specialties')}>
+              {[...c.specialties]
+                .sort((a, b) => (ref.specialty(a)?.sort ?? 0) - (ref.specialty(b)?.sort ?? 0))
+                .map((id) => (
+                  <View key={id} style={{ backgroundColor: colors.surfaceTint, borderRadius: radius.pill, paddingHorizontal: 11, paddingVertical: 5, maxWidth: '100%' }}>
+                    <Text variant="caption" numberOfLines={1}>{ref.specialtyName(id)}</Text>
+                  </View>
+                ))}
+            </View>
+          ) : null}
+
           {p.verification_status !== 'approved' ? <Notice tone="warning" title={t('profile.notVisibleYet')} /> : null}
 
           <Segmented
