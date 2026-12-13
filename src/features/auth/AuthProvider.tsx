@@ -41,6 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     enabled: !!userId,
     queryFn: async () => {
       const profile = must(await supabase.from('profiles').select('*').eq('id', userId!).maybeSingle()) as Profile | null;
+      // A deleted or banned account must not stay signed in (e.g. an old session on another device).
+      if (profile && (profile.status === 'deleted' || profile.status === 'banned')) {
+        await supabase.auth.signOut();
+        return { profile: null, creative: null };
+      }
       let creative: CreativeProfile | null = null;
       if (profile?.role === 'creative') {
         creative = must(await supabase.from('creative_profiles').select('*').eq('user_id', userId!).maybeSingle()) as CreativeProfile | null;

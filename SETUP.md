@@ -59,7 +59,7 @@ npx supabase link --project-ref YOUR-PROJECT-REF
 npx supabase db push
 ```
 `YOUR-PROJECT-REF` is the part of the URL before `.supabase.co`.
-`db push` creates every table, rule, function and storage bucket (17 migrations).
+`db push` creates every table, rule, function and storage bucket (18 migrations).
 
 Then set the server secrets and deploy the functions:
 ```
@@ -93,6 +93,9 @@ Supabase → **SQL Editor** → **New query** → paste all of `supabase/manual/
 It adds the 6 new categories (PR, Marketing, Journalism, Advertising, Interior Design, AI Creator), about 230 specialties in English and Arabic, and gives the demo creatives a few each.
 Safe to run twice. It also marks the two migrations as done, so `db push` won't repeat them.
 Until you run it, the app still works; the specialty parts just stay hidden.
+
+**Also run `supabase/manual/2026-12-account-lockout.sql`** the same way (if you set up before December 2026).
+It makes deleted and banned accounts unable to sign in, and frees a deleted account's email so it can sign up again.
 
 ## 5. Run the app
 

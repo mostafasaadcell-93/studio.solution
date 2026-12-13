@@ -12,3 +12,4 @@ echo "migrations OK"
 $P -d "$DB" -f supabase/tests/contact_filter.test.sql 2>&1 | grep -E "NOTICE|ERROR|WARNING" || true
 $P -d "$DB" -f supabase/tests/money.test.sql 2>&1 | grep -E "NOTICE|ERROR|FAIL|PASSED" || true
 $P -d "$DB" -f supabase/tests/specialties.test.sql 2>&1 | grep -E "NOTICE|ERROR" || true
+$P -d "$DB" -f supabase/tests/account_lockout.test.sql 2>&1 | grep -E "NOTICE|ERROR" || true

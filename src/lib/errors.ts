@@ -21,6 +21,7 @@ export function errorMessage(e: unknown, t: TFunction): string {
   const code = errorCode(e);
   if (code) return t(`errors.${code}`);
   const msg = typeof e === 'object' && e && 'message' in e ? String((e as { message: unknown }).message) : '';
+  if (/user is banned|user_banned/i.test(msg)) return t('errors.ACCOUNT_CLOSED');
   if (/invalid login credentials/i.test(msg)) return t('errors.INVALID_LOGIN');
   if (/already registered|already been registered/i.test(msg)) return t('errors.EMAIL_TAKEN');
   if (/password/i.test(msg) && /6|short|weak/i.test(msg)) return t('errors.WEAK_PASSWORD');

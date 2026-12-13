@@ -18,9 +18,17 @@ export default function SignIn() {
   const submit = async () => {
     setLoading(true);
     setError(null);
-    const { error: e } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+    const { data, error: e } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+    if (e) {
+      setLoading(false);
+      return setError(errorMessage(e, t));
+    }
+    const { data: p } = await supabase.from('profiles').select('status').eq('id', data.user.id).maybeSingle();
     setLoading(false);
-    if (e) return setError(errorMessage(e, t));
+    if (p?.status === 'deleted' || p?.status === 'banned') {
+      await supabase.auth.signOut();
+      return setError(t('errors.ACCOUNT_CLOSED'));
+    }
     router.replace('/');
   };
 

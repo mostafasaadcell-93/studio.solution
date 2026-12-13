@@ -175,7 +175,8 @@
     "ALREADY_REPLIED": "You already replied to this review.",
     "CANNOT_CHANGE_SELF": "You can’t change your own account status.",
     "SPECIALTY_NOT_IN_CATEGORIES": "That specialty belongs to a category you don’t offer.",
-    "MAX_10_SPECIALTIES": "You can choose up to 10 specialties."
+    "MAX_10_SPECIALTIES": "You can choose up to 10 specialties.",
+    "ACCOUNT_CLOSED": "This account was deleted or blocked. Sign up again with a new account."
   },
   "contact": {
     "blocked": "Contact details can't be shared before booking. They unlock automatically after the deposit.",
