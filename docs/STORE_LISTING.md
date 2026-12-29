@@ -85,9 +85,10 @@ Creative Hub is made in Lebanon, for Lebanon.
 | Age rating | 12+ (iOS: chat between users) · Play: Teen / "Users interact" |
 | Price | Free |
 | Availability | Lebanon only (v1) |
-| Privacy policy URL | `https://YOUR-SITE/legal/privacy` (see SETUP.md §8, web on Vercel) |
-| Terms URL | `https://YOUR-SITE/legal/terms` |
-| Support URL | `https://YOUR-SITE/legal/how-it-works` + a real support email in the legal texts |
+| Privacy policy URL | `https://studiosolution.vercel.app/legal/privacy` |
+| Account deletion URL (Play) | `https://studiosolution.vercel.app/legal/delete-account` |
+| Terms URL | `https://studiosolution.vercel.app/legal/terms` |
+| Support URL | `https://studiosolution.vercel.app/legal/how-it-works` + a real support email in the legal texts |
 
 ## 4. Screenshots (in the store kit zip)
 

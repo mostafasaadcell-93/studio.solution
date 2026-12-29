@@ -1,7 +1,7 @@
 // DRAFT legal text. Not legal advice — have a Lebanese lawyer/accountant review before launch.
 type Doc = { title: string; sections: { h: string; p: string }[] };
 
-export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works', { en: Doc; ar: Doc }> = {
+export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works' | 'delete-account', { en: Doc; ar: Doc }> = {
   terms: {
     en: {
       title: 'Terms of Service',
@@ -85,6 +85,28 @@ export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works', { en: Doc; ar: 
         { h: '٣. ادفع الرصيد داخل التطبيق', p: 'الـ70% المتبقية مستحقة قبل 3 أيام من العمل، ونذكّرك قبل 7 أيام ويومين ويوم الاستحقاق.' },
         { h: '٤. نحتفظ بأموالك', p: 'لا يحصل المبدع على المبلغ إلا بعد تأكيدك انتهاء العمل، أو بعد 72 ساعة منه ما لم تبلّغ عن مشكلة.' },
         { h: 'إذا حدث خطأ', p: 'إذا ألغى المبدع أو لم يحضر، تسترد أموالك. يراجع فريقنا النزاعات.' },
+      ],
+    },
+  },
+  'delete-account': {
+    en: {
+      title: 'Delete your Creative Hub account',
+      sections: [
+        { h: 'In the app', p: 'Clients: Profile → Delete account. Creatives: Edit profile → Delete account. Confirm, and your account is closed right away: you are signed out and can no longer sign in with it.' },
+        { h: 'Without the app', p: 'Email support@creativehub.app (placeholder) from the email address of your account with the subject "Delete my account". We delete it within 7 days and confirm by email.' },
+        { h: 'What is deleted', p: 'Your name, profile photo, phone numbers, Whish number, portfolio, packages, saved creatives and notification tokens. Open requests and quotes are cancelled. Your email is released, so you can sign up again later as a new account.' },
+        { h: 'What we keep, and for how long', p: 'Records of past bookings, payments, refunds and reviews are kept without your name for up to 7 years, because Lebanese law requires financial records and because the other person in a booking still needs their history. Reports and disputes are kept as long as needed to resolve them.' },
+        { h: 'When deletion has to wait', p: 'If you have an active booking, or money still owed to you or by you (an unpaid payout or refund), finish or cancel it first. The app tells you what is blocking.' },
+      ],
+    },
+    ar: {
+      title: 'حذف حسابك في Creative Hub',
+      sections: [
+        { h: 'من داخل التطبيق', p: 'العملاء: الملف الشخصي ← حذف الحساب. المبدعون: تعديل الملف ← حذف الحساب. بعد التأكيد يُغلق حسابك فورًا: يتم تسجيل خروجك ولا يمكنك الدخول به بعد ذلك.' },
+        { h: 'من دون التطبيق', p: 'راسلنا على support@creativehub.app (مؤقت) من بريد حسابك بعنوان "احذف حسابي". نحذفه خلال 7 أيام ونؤكّد لك بالبريد.' },
+        { h: 'ما يُحذف', p: 'اسمك وصورتك وأرقام هاتفك ورقم Whish وأعمالك وباقاتك والمبدعون المحفوظون ورموز الإشعارات. تُلغى الطلبات والعروض المفتوحة. ويُحرَّر بريدك فيمكنك التسجيل لاحقًا بحساب جديد.' },
+        { h: 'ما نحتفظ به ولأي مدة', p: 'نحتفظ بسجلات الحجوزات والمدفوعات والمبالغ المستردة والتقييمات السابقة من دون اسمك لمدة تصل إلى 7 سنوات، لأن القانون اللبناني يفرض حفظ السجلات المالية، ولأن الطرف الآخر في الحجز ما زال يحتاج إلى سجله. تُحفظ البلاغات والنزاعات طالما يلزم لحلّها.' },
+        { h: 'متى يتأخر الحذف', p: 'إذا كان لديك حجز نشط أو مبلغ مستحق لك أو عليك (دفعة أو استرداد لم يُنفّذ)، أنهِه أو ألغِه أولًا. سيخبرك التطبيق بما يمنع الحذف.' },
       ],
     },
   },
