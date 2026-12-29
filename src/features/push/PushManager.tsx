@@ -38,7 +38,7 @@ export function PushManager() {
     (async () => {
       try {
         if (Platform.OS === 'android') {
-          await Notifications.setNotificationChannelAsync('default', { name: 'Creative Hub', importance: Notifications.AndroidImportance.HIGH });
+          await Notifications.setNotificationChannelAsync('default', { name: 'ClientTalentLink', importance: Notifications.AndroidImportance.HIGH });
         }
         let { status } = await Notifications.getPermissionsAsync();
         if (status !== 'granted') status = (await Notifications.requestPermissionsAsync()).status;

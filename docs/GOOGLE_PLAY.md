@@ -1,4 +1,4 @@
-# Launching Creative Hub on Google Play
+# Launching ClientTalentLink on Google Play
 
 Your Play account is a **personal account made after Nov 2023**, so Google requires a
 **closed test with at least 12 testers, opted in for 14 days in a row**, before you can
@@ -23,7 +23,7 @@ npx eas-cli@latest build --platform android --profile production
 
 ## Part B — Play Console
 
-1. **Create app**: name *Creative Hub*, default language English, App, Free.
+1. **Create app**: name *ClientTalentLink*, default language English, App, Free.
 2. **Set up your app** (Dashboard checklist). Texts are in `docs/STORE_LISTING.md`:
    - Privacy policy: `https://studiosolution.vercel.app/legal/privacy`
    - App access: "Some functionality is restricted" → give a demo login (`client1@demo.creativehub.app` / `demo-pass-123`) and a creative one (`creative1@demo.creativehub.app`).

@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react-native';
+import { Image } from 'expo-image';
 import { View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
@@ -24,14 +25,9 @@ export function DroneIcon({ size = 24, color = colors.ink, strokeWidth = 1.8 }: 
   );
 }
 
-/** Amber ring with a solid dot (DESIGN_SYSTEM §4). */
+/** The ClientTalentLink app icon (rounded square). */
 export function LogoMark({ size = 28 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 28 28">
-      <Circle cx={14} cy={14} r={12.5} stroke={colors.amber} strokeWidth={2} fill="none" />
-      <Circle cx={14} cy={14} r={5} fill={colors.amber} />
-    </Svg>
-  );
+  return <Image source={require('../../../assets/images/logo-app.png')} style={{ width: size, height: size, borderRadius: size * 0.22 }} contentFit="cover" accessibilityIgnoresInvertColors />;
 }
 
 export function Logo({ onDark = false }: { onDark?: boolean }) {
@@ -39,7 +35,7 @@ export function Logo({ onDark = false }: { onDark?: boolean }) {
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
       <LogoMark />
       <Text variant="heading" style={{ fontFamily: 'Fraunces_600SemiBold', fontSize: 19 }} color={onDark ? 'inkOnDark' : 'ink'}>
-        Creative Hub
+        ClientTalentLink
       </Text>
     </View>
   );

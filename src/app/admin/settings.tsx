@@ -30,7 +30,7 @@ const TEXT_HINT: Record<string, string> = {
   payment_provider: 'mock / whish',
   min_app_version: '1.0.0',
   store_url_ios: 'https://apps.apple.com/app/…',
-  store_url_android: 'https://play.google.com/store/apps/details?id=com.creativehub.app',
+  store_url_android: 'https://play.google.com/store/apps/details?id=com.clienttalentlink.app',
 };
 
 export default function AdminSettings() {

@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Creative Hub",
+    "appName": "ClientTalentLink",
     "back": "رجوع",
     "close": "إغلاق",
     "save": "حفظ",
@@ -34,7 +34,7 @@
     "restart": "إعادة التشغيل",
     "switch": "تغيير اللغة",
     "reopenTitle": "أعد فتح التطبيق",
-    "reopenBody": "أغلق Creative Hub وافتحه مجددًا لإكمال تغيير اللغة."
+    "reopenBody": "أغلق ClientTalentLink وافتحه مجددًا لإكمال تغيير اللغة."
   },
   "status": {
     "requested": "مطلوب",
@@ -447,7 +447,7 @@
   },
   "profile": {
     "share": "مشاركة",
-    "shareText": "تعرّف على {{name}} في Creative Hub",
+    "shareText": "تعرّف على {{name}} في ClientTalentLink",
     "travelsAcross": "يتنقّل في كل لبنان",
     "reviewsCount_other": "{{count}} تقييم",
     "jobsDone": "عمل منجز",
@@ -571,7 +571,7 @@
     "resolved": "تمت التسوية",
     "cancelled_by_client": "ألغاه العميل",
     "cancelled_by_creative": "ألغاه المبدع",
-    "cancelled_by_admin": "ألغته Creative Hub",
+    "cancelled_by_admin": "ألغته ClientTalentLink",
     "cancelled_unpaid_balance": "ملغى: لم يُدفع الرصيد",
     "expired_unpaid_deposit": "لم يُدفع العربون"
   },
@@ -638,7 +638,7 @@
     "slow": "يستغرق الأمر وقتًا أطول من المعتاد. سنُعلمك فور تأكيد Whish.",
     "booked": "تم حجز موعدك",
     "balancePaid": "تم دفع الرصيد",
-    "okBody": "تحتفظ Creative Hub بمبلغ {{amount}} بأمان حتى انتهاء العمل.",
+    "okBody": "تحتفظ ClientTalentLink بمبلغ {{amount}} بأمان حتى انتهاء العمل.",
     "failed": "لم تتم عملية الدفع",
     "failedBody": "لم يُسحب أي مبلغ. يمكنك المحاولة مجددًا.",
     "refunded": "سيُعاد المبلغ",
@@ -657,10 +657,10 @@
     "chat": "دردشة",
     "payment": "الدفع",
     "ofPaid": "من {{total}} مدفوعة",
-    "heldSafely": "تحتفظ بها Creative Hub بأمان حتى تؤكد انتهاء العمل",
+    "heldSafely": "تحتفظ بها ClientTalentLink بأمان حتى تؤكد انتهاء العمل",
     "released": "تم تحويل المبلغ",
     "price": "السعر",
-    "fee": "رسوم Creative Hub · {{pct}}%",
+    "fee": "رسوم ClientTalentLink · {{pct}}%",
     "youReceive": "تستلم",
     "payBalance": "ادفع الرصيد · {{amount}}",
     "dueBy": "مستحق قبل {{date}} — سنذكّرك",
@@ -777,7 +777,7 @@
     "text": "تقييمك (اختياري)",
     "submit": "نشر التقييم",
     "thanks": "شكرًا على تقييمك!",
-    "bookedHere": "حُجز عبر Creative Hub",
+    "bookedHere": "حُجز عبر ClientTalentLink",
     "replyFrom": "ردّ {{name}}",
     "stars_zero": "{{count}} نجوم",
     "stars_one": "{{count}} نجوم",
@@ -897,7 +897,7 @@
     },
     "cancelled_by_admin": {
       "title": "أُلغي الحجز",
-      "body": "ألغت Creative Hub الحجز {{code}}."
+      "body": "ألغت ClientTalentLink الحجز {{code}}."
     },
     "cancelled_unpaid_balance": {
       "title": "أُلغي الحجز",
@@ -1154,7 +1154,7 @@
     "cancel_by_creative": "ألغيت الحجز",
     "cancel_unpaid_balance": "لم يُدفع الرصيد",
     "dispute_resolution": "تسوية نزاع",
-    "admin_cancel": "ألغته Creative Hub",
+    "admin_cancel": "ألغته ClientTalentLink",
     "payout_requested": "سحب إلى Whish",
     "payout_rejected": "أُعيد السحب",
     "payout_sent": "أُرسل السحب",
@@ -1400,7 +1400,7 @@
   },
   "update": {
     "title": "حان وقت التحديث",
-    "body": "هذا الإصدار من Creative Hub قديم ولا يحمي حجوزاتك ومدفوعاتك. يرجى التحديث إلى الإصدار {{version}} أو أحدث.",
+    "body": "هذا الإصدار من ClientTalentLink قديم ولا يحمي حجوزاتك ومدفوعاتك. يرجى التحديث إلى الإصدار {{version}} أو أحدث.",
     "button": "حدّث الآن",
     "current": "إصدارك: {{version}}"
   }

@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
       paymentId,
       externalNo: Number(pay.external_no),
       amountUsd: Number(pay.amount_usd).toFixed(2),
-      description: `Creative Hub ${pay.kind} ${pay.bookings.code}`,
+      description: `ClientTalentLink ${pay.kind} ${pay.bookings.code}`,
       successUrl: bounceUrl(returnUrl),
       failureUrl: bounceUrl(returnUrl),
       callbackUrl,

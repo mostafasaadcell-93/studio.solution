@@ -1,4 +1,4 @@
-# Creative Hub — Product Spec (v1)
+# ClientTalentLink — Product Spec (v1)
 
 This is the source of truth for **what** the app does. If code, a prompt, or a mockup disagrees with this file, this file wins. Numbers in the design mockups are illustrative; the rules here are exact.
 
@@ -137,7 +137,7 @@ Money is only ever moved by database functions that write balanced **ledger entr
 - One review per completed booking, by the client, within 30 days of completion.
 - 1–5 stars, up to 3 tags (Punctual, Creative, Professional, Great value, Fast delivery, Friendly), optional text ≤ 500 chars (filtered).
 - Creative can post one public reply (filtered).
-- Label on each review: "Booked on Creative Hub".
+- Label on each review: "Booked on ClientTalentLink".
 
 ## 11. Notifications (push + in-app list)
 

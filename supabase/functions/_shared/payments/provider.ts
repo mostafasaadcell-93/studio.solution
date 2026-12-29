@@ -8,7 +8,7 @@ export interface PaymentProvider {
     paymentId: string; // our payments.id
     externalNo: number; // payments.external_no — numeric merchant reference (Whish needs an integer)
     amountUsd: string; // "360.00"
-    description: string; // "Creative Hub deposit CH-2481"
+    description: string; // "ClientTalentLink deposit CH-2481"
     successUrl: string; // deep link back into the app
     failureUrl: string;
     callbackUrl: string; // our payments-webhook URL

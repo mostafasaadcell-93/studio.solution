@@ -71,7 +71,7 @@ export const STRINGS: Record<'en' | 'ar', Record<string, { title: string; body: 
     },
     "cancelled_by_admin": {
       "title": "Booking cancelled",
-      "body": "Creative Hub cancelled {{code}}."
+      "body": "ClientTalentLink cancelled {{code}}."
     },
     "cancelled_unpaid_balance": {
       "title": "Booking cancelled",
@@ -253,7 +253,7 @@ export const STRINGS: Record<'en' | 'ar', Record<string, { title: string; body: 
     },
     "cancelled_by_admin": {
       "title": "أُلغي الحجز",
-      "body": "ألغت Creative Hub الحجز {{code}}."
+      "body": "ألغت ClientTalentLink الحجز {{code}}."
     },
     "cancelled_unpaid_balance": {
       "title": "أُلغي الحجز",

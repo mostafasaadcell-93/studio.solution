@@ -20,7 +20,7 @@ function fakeFetch(reply: unknown, seen: Seen[]) {
 Deno.env.set('WHISH_API_URL', 'https://lb.sandbox.whish.money/itel-service/api/');
 Deno.env.set('WHISH_CHANNEL', 'chan-1');
 Deno.env.set('WHISH_SECRET', 'sec-1');
-Deno.env.set('WHISH_WEBSITE_URL', 'https://creativehub.app');
+Deno.env.set('WHISH_WEBSITE_URL', 'https://clienttalentlink.app');
 
 Deno.test('createPayment sends the collect request and returns the checkout URL', async () => {
   const seen: Seen[] = [];
@@ -29,7 +29,7 @@ Deno.test('createPayment sends the collect request and returns the checkout URL'
     paymentId: '00000000-0000-0000-0000-000000000001',
     externalNo: 100042,
     amountUsd: '270.00',
-    description: 'Creative Hub deposit CH-1001',
+    description: 'ClientTalentLink deposit CH-1001',
     successUrl: 'https://x.supabase.co/functions/v1/payments-return?to=creativehub%3A%2F%2Fpayment-return',
     failureUrl: 'https://x.supabase.co/functions/v1/payments-return?to=creativehub%3A%2F%2Fpayment-return',
     callbackUrl: 'https://x.supabase.co/functions/v1/payments-webhook',
@@ -38,7 +38,7 @@ Deno.test('createPayment sends the collect request and returns the checkout URL'
   assertEquals(seen[0].url, 'https://lb.sandbox.whish.money/itel-service/api/payment/whish');
   assertEquals(seen[0].headers.channel, 'chan-1');
   assertEquals(seen[0].headers.secret, 'sec-1');
-  assertEquals(seen[0].headers.websiteurl, 'https://creativehub.app');
+  assertEquals(seen[0].headers.websiteurl, 'https://clienttalentlink.app');
   assertEquals(seen[0].body.amount, 270);
   assertEquals(seen[0].body.currency, 'USD');
   assertEquals(seen[0].body.externalId, 100042);

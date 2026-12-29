@@ -9,7 +9,7 @@ Everything you paste into App Store Connect and Google Play Console. Screenshots
 
 | Field | English | Arabic |
 |---|---|---|
-| App name (30) | Creative Hub | Creative Hub |
+| App name (30) | ClientTalentLink | ClientTalentLink |
 | iOS subtitle (30) | Book creatives in Lebanon | احجز مبدعين في لبنان |
 | Play short description (80) | Book photographers, videographers and designers in Lebanon. Pay safely. | احجز مصوّرين وصانعي فيديو ومصمّمين في لبنان وادفع بأمان. |
 | iOS promotional text (170) | Find verified photographers, videographers, editors and designers across Lebanon. Pay a 30% deposit with Whish; we hold your money until the job is done. | اعثر على مصوّرين وصانعي فيديو ومحرّرين ومصمّمين موثّقين في كل لبنان. ادفع عربون 30% عبر Whish، ونحتفظ بأموالك حتى إنجاز العمل. |
@@ -24,7 +24,7 @@ Everything you paste into App Store Connect and Google Play Console. Screenshots
 ```
 Book Lebanon's best creatives — and pay safely.
 
-Creative Hub connects you with verified photographers, videographers, editors, designers, filmmakers, drone operators, content creators and motion designers in all 9 governorates of Lebanon.
+ClientTalentLink connects you with verified photographers, videographers, editors, designers, filmmakers, drone operators, content creators and motion designers in all 9 governorates of Lebanon.
 
 HOW IT WORKS
 • Ask for free: send a request with your date, place and budget. Creatives reply with a clear quote.
@@ -45,14 +45,14 @@ FOR CREATIVES
 • Manage your calendar and block days off.
 • Get paid to your Whish wallet after every job.
 
-Creative Hub is made in Lebanon, for Lebanon.
+ClientTalentLink is made in Lebanon, for Lebanon.
 ```
 
 ### Arabic
 ```
 احجز أفضل المبدعين في لبنان وادفع بأمان.
 
-يربطك Creative Hub بمصوّرين وصانعي فيديو ومحرّرين ومصمّمين وصنّاع أفلام ومشغّلي درون وصنّاع محتوى ومصمّمي موشن موثّقين في كل المحافظات اللبنانية التسع.
+يربطك ClientTalentLink بمصوّرين وصانعي فيديو ومحرّرين ومصمّمين وصنّاع أفلام ومشغّلي درون وصنّاع محتوى ومصمّمي موشن موثّقين في كل المحافظات اللبنانية التسع.
 
 كيف يعمل
 • اطلب مجانًا: أرسل طلبًا بالتاريخ والمكان والميزانية، ويردّ المبدعون بعرض سعر واضح.
@@ -60,7 +60,7 @@ Creative Hub is made in Lebanon, for Lebanon.
 • ادفع الباقي قبل 3 أيام: يُستحق الـ70% المتبقي قبل مناسبتك بثلاثة أيام.
 • أموالك محمية: نحتفظ بها حتى إنجاز العمل ثم نحوّلها إلى المبدع.
 
-لماذا Creative Hub
+لماذا ClientTalentLink
 • ملفات موثّقة: يجتاز كل مبدع التحقق من الهوية قبل ظهوره.
 • تقييمات حقيقية: لا يقيّم إلا من حجز عبر التطبيق.
 • قواعد إلغاء واضحة: ترى قيمة الاسترداد بالضبط قبل أن تلغي.
@@ -120,7 +120,7 @@ Collected and **linked to the user**, not used for tracking, no data sold:
 ## 6. Notes for the App Store reviewer (paste in "App Review Information")
 
 ```
-Creative Hub is a marketplace for booking real-world creative services (photography, videography, design) in Lebanon. Payments are for services performed outside the app, so they use Whish (a Lebanese payment provider) and not In-App Purchase (guideline 3.1.3(e) / 3.1.5).
+ClientTalentLink is a marketplace for booking real-world creative services (photography, videography, design) in Lebanon. Payments are for services performed outside the app, so they use Whish (a Lebanese payment provider) and not In-App Purchase (guideline 3.1.3(e) / 3.1.5).
 
 Test accounts (password for both: demo-pass-123):
 • Client: client1@demo.creativehub.app

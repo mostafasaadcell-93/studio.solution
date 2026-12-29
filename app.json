@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Creative Hub",
-    "slug": "creative-hub",
+    "name": "ClientTalentLink",
+    "slug": "clienttalentlink",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "creativehub",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "com.creativehub.app",
+      "bundleIdentifier": "com.clienttalentlink.app",
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
@@ -16,13 +16,13 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F7F3EC",
+        "backgroundColor": "#10233F",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.creativehub.app"
+      "package": "com.clienttalentlink.app"
     },
     "web": {
       "output": "single",
@@ -33,9 +33,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7F3EC",
+          "backgroundColor": "#10233F",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 200
         }
       ],
       "expo-secure-store",
@@ -54,14 +54,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Creative Hub uses your photos for your portfolio, profile picture and chat.",
-          "cameraPermission": "Creative Hub uses the camera for identity verification and photos in chat."
+          "photosPermission": "ClientTalentLink uses your photos for your portfolio, profile picture and chat.",
+          "cameraPermission": "ClientTalentLink uses the camera for identity verification and photos in chat."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Creative Hub uses your location to show creatives near you."
+          "locationWhenInUsePermission": "ClientTalentLink uses your location to show creatives near you."
         }
       ]
     ],

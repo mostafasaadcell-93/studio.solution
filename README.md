@@ -1,4 +1,4 @@
-# Creative Hub
+# ClientTalentLink
 
 A Lebanon marketplace where clients book creatives (photographers, videographers, editors, designers…)
 and **pay only inside the app**: 30% deposit, 70% balance, money held in escrow, released after the job,

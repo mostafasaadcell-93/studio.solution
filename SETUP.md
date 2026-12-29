@@ -1,4 +1,4 @@
-# Creative Hub — setup guide (Windows)
+# ClientTalentLink — setup guide (Windows)
 
 Everything is built: the app (client + creative), the web admin panel, the database with all
 money rules, and test payments. This guide takes you from the zip to the app running on your phone.

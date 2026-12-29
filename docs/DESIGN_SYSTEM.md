@@ -90,7 +90,7 @@ Build these first (Prompt 1) and use them everywhere; no ad-hoc styling in scree
 ## 4. Icons and imagery
 
 - Icons: `lucide-react-native`, stroke 1.8, sizes 16/18/20/24, color inherits text. Drone icon: custom SVG (in `design/screens/02-home.html`).
-- Logo mark: amber ring (r 12.5, stroke 2) with a solid amber dot (r 5) in a 28 box, next to "Creative Hub" in Fraunces 600.
+- Logo mark: amber ring (r 12.5, stroke 2) with a solid amber dot (r 5) in a 28 box, next to "ClientTalentLink" in Fraunces 600.
 - Portfolio images: `expo-image` with `contentFit="cover"`, blurhash placeholder, radius per mockup. Photos are the hero — never cover them with text except a small scrim chip.
 
 ## 5. Layout rules

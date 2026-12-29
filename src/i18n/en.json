@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Creative Hub",
+    "appName": "ClientTalentLink",
     "back": "Back",
     "close": "Close",
     "save": "Save",
@@ -30,7 +30,7 @@
     "restart": "Restart",
     "switch": "Switch language",
     "reopenTitle": "Reopen the app",
-    "reopenBody": "Close Creative Hub and open it again to finish switching the language."
+    "reopenBody": "Close ClientTalentLink and open it again to finish switching the language."
   },
   "status": {
     "requested": "Requested",
@@ -423,7 +423,7 @@
   },
   "profile": {
     "share": "Share",
-    "shareText": "Check out {{name}} on Creative Hub",
+    "shareText": "Check out {{name}} on ClientTalentLink",
     "travelsAcross": "Travels across Lebanon",
     "reviewsCount_one": "{{count}} review",
     "reviewsCount_other": "{{count}} reviews",
@@ -535,7 +535,7 @@
     "resolved": "Resolved",
     "cancelled_by_client": "Cancelled by client",
     "cancelled_by_creative": "Cancelled by creative",
-    "cancelled_by_admin": "Cancelled by Creative Hub",
+    "cancelled_by_admin": "Cancelled by ClientTalentLink",
     "cancelled_unpaid_balance": "Cancelled: balance unpaid",
     "expired_unpaid_deposit": "Deposit not paid"
   },
@@ -598,7 +598,7 @@
     "slow": "Taking longer than usual. We'll notify you as soon as Whish confirms.",
     "booked": "Your date is booked",
     "balancePaid": "Balance paid",
-    "okBody": "{{amount}} is held safely by Creative Hub until the job is done.",
+    "okBody": "{{amount}} is held safely by ClientTalentLink until the job is done.",
     "failed": "Payment didn't go through",
     "failedBody": "No money was taken. You can try again.",
     "refunded": "Payment will be refunded",
@@ -617,10 +617,10 @@
     "chat": "Chat",
     "payment": "Payment",
     "ofPaid": "of {{total}} paid",
-    "heldSafely": "Held safely by Creative Hub until you confirm the job",
+    "heldSafely": "Held safely by ClientTalentLink until you confirm the job",
     "released": "Payment released",
     "price": "Price",
-    "fee": "Creative Hub fee · {{pct}}%",
+    "fee": "ClientTalentLink fee · {{pct}}%",
     "youReceive": "You receive",
     "payBalance": "Pay balance · {{amount}}",
     "dueBy": "Due by {{date}} — we’ll remind you",
@@ -723,7 +723,7 @@
     "text": "Your review (optional)",
     "submit": "Post review",
     "thanks": "Thanks for your review!",
-    "bookedHere": "Booked on Creative Hub",
+    "bookedHere": "Booked on ClientTalentLink",
     "replyFrom": "Reply from {{name}}",
     "reply": "Reply",
     "replyTitle": "Reply to {{name}}",
@@ -834,7 +834,7 @@
     },
     "cancelled_by_admin": {
       "title": "Booking cancelled",
-      "body": "Creative Hub cancelled {{code}}."
+      "body": "ClientTalentLink cancelled {{code}}."
     },
     "cancelled_unpaid_balance": {
       "title": "Booking cancelled",
@@ -1071,7 +1071,7 @@
     "cancel_by_creative": "You cancelled",
     "cancel_unpaid_balance": "Balance unpaid",
     "dispute_resolution": "Dispute resolved",
-    "admin_cancel": "Cancelled by Creative Hub",
+    "admin_cancel": "Cancelled by ClientTalentLink",
     "payout_requested": "Withdrawal to Whish",
     "payout_rejected": "Withdrawal returned",
     "payout_sent": "Withdrawal sent",
@@ -1301,7 +1301,7 @@
   },
   "update": {
     "title": "Time to update",
-    "body": "This version of Creative Hub is too old to keep your bookings and payments safe. Please update to version {{version}} or newer.",
+    "body": "This version of ClientTalentLink is too old to keep your bookings and payments safe. Please update to version {{version}} or newer.",
     "button": "Update now",
     "current": "Your version: {{version}}"
   }

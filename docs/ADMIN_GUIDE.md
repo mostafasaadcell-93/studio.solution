@@ -1,6 +1,6 @@
 # Admin guide
 
-How to run Creative Hub day to day. The admin panel is the web app at `/admin` (log in with an admin account).
+How to run ClientTalentLink day to day. The admin panel is the web app at `/admin` (log in with an admin account).
 Every admin action is saved in the audit log.
 
 > **Golden rule:** the app never moves real money by itself. Clients pay into your **Whish merchant account**.

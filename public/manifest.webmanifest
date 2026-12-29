@@ -1,12 +1,12 @@
 {
-  "name": "Creative Hub",
-  "short_name": "Creative Hub",
+  "name": "ClientTalentLink",
+  "short_name": "ClientTalentLink",
   "description": "Book Lebanon's best creatives. Pay safely.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F3EC",
+  "background_color": "#10233F",
   "theme_color": "#F7F3EC",
   "icons": [
     {
