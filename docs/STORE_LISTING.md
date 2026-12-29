@@ -32,7 +32,7 @@ HOW IT WORKS
 • Pay the rest 3 days before: the remaining 70% is due 3 days before your event.
 • Your money is protected: we hold it until the job is done, then release it to the creative.
 
-WHY CREATIVE HUB
+WHY CLIENTTALENTLINK
 • Verified profiles: every creative passes an ID check before appearing.
 • Real reviews: only clients who booked through the app can review.
 • Clear cancellation rules: you always see the exact refund before you cancel.
