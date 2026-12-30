@@ -16,7 +16,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works' | 'delete-accoun
         { h: '8. Accounts', p: 'You must give accurate information. Creatives must pass identity verification before appearing in search. We may suspend accounts that break these terms.' },
         { h: '9. Payouts and refunds', p: 'Creatives can withdraw available earnings (minimum $20) to their Whish number. Refunds are sent to the client\'s Whish account. Transfers are usually processed within 1–2 business days.' },
         { h: '10. Liability', p: 'ClientTalentLink is not responsible for the creative work itself beyond the payment protection described here. To the extent allowed by Lebanese law, our liability is limited to the fees we received for the booking concerned.' },
-        { h: '11. Changes and contact', p: 'We may update these terms; we will notify you in the app. Questions: support@clienttalentlink.app (placeholder).' },
+        { h: '11. Changes and contact', p: 'We may update these terms; we will notify you in the app. Questions: clienttalent090@gmail.com.' },
       ],
     },
     ar: {
@@ -32,7 +32,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works' | 'delete-accoun
         { h: '٨. الحسابات', p: 'يجب تقديم معلومات صحيحة. لا يظهر المبدع في البحث قبل التحقق من هويته.' },
         { h: '٩. السحب والاسترداد', p: 'يمكن للمبدع سحب أرباحه المتاحة (حد أدنى 20$) إلى رقم Whish. تُرسل المبالغ المستردة إلى حساب Whish الخاص بالعميل.' },
         { h: '١٠. المسؤولية', p: 'لا يتحمل ClientTalentLink مسؤولية العمل الإبداعي بحد ذاته خارج حماية الدفع الموضحة هنا، ضمن حدود القانون اللبناني.' },
-        { h: '١١. التعديلات والتواصل', p: 'قد نحدّث هذه الشروط وسنعلمك داخل التطبيق. للأسئلة: support@clienttalentlink.app (مؤقت).' },
+        { h: '١١. التعديلات والتواصل', p: 'قد نحدّث هذه الشروط وسنعلمك داخل التطبيق. للأسئلة: clienttalent090@gmail.com.' },
       ],
     },
   },
@@ -48,7 +48,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works' | 'delete-accoun
         { h: 'Notifications', p: 'If you allow notifications, we store a device token to send you booking updates. You can turn them off in your phone settings.' },
         { h: 'Storage and security', p: 'Data is stored with our hosting provider (Supabase) on servers in the European Union (Frankfurt). Access is restricted by row-level security rules, and identity documents are kept in a private storage area.' },
         { h: 'Your rights', p: 'You can edit your profile and delete your account in the app. Some records (bookings, payments) are kept as required for accounting and disputes.' },
-        { h: 'Contact', p: 'privacy@clienttalentlink.app (placeholder).' },
+        { h: 'Contact', p: 'clienttalent090@gmail.com.' },
       ],
     },
     ar: {
@@ -62,7 +62,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works' | 'delete-accoun
         { h: 'الإشعارات', p: 'إذا سمحت بالإشعارات، نحفظ رمز جهازك لإرسال تحديثات الحجز. يمكنك إيقافها من إعدادات هاتفك.' },
         { h: 'التخزين والأمان', p: 'تُخزّن البيانات لدى مزوّد الاستضافة (Supabase) على خوادم في الاتحاد الأوروبي (فرانكفورت)، مع قواعد وصول صارمة، وتُحفظ وثائق الهوية في مساحة تخزين خاصة.' },
         { h: 'حقوقك', p: 'يمكنك تعديل ملفك وحذف حسابك من التطبيق. نحتفظ ببعض السجلات (الحجوزات والمدفوعات) لأغراض المحاسبة والنزاعات.' },
-        { h: 'التواصل', p: 'privacy@clienttalentlink.app (مؤقت).' },
+        { h: 'التواصل', p: 'clienttalent090@gmail.com.' },
       ],
     },
   },
@@ -93,7 +93,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works' | 'delete-accoun
       title: 'Delete your account',
       sections: [
         { h: 'In the app', p: 'Clients: Profile → Delete account. Creatives: Edit profile → Delete account. Confirm, and your account is closed right away: you are signed out and can no longer sign in with it.' },
-        { h: 'Without the app', p: 'Email support@clienttalentlink.app (placeholder) from the email address of your account with the subject "Delete my account". We delete it within 7 days and confirm by email.' },
+        { h: 'Without the app', p: 'Email clienttalent090@gmail.com from the email address of your account with the subject "Delete my account". We delete it within 7 days and confirm by email.' },
         { h: 'What is deleted', p: 'Your name, profile photo, phone numbers, Whish number, portfolio, packages, saved creatives and notification tokens. Open requests and quotes are cancelled. Your email is released, so you can sign up again later as a new account.' },
         { h: 'What we keep, and for how long', p: 'Records of past bookings, payments, refunds and reviews are kept without your name for up to 7 years, because Lebanese law requires financial records and because the other person in a booking still needs their history. Reports and disputes are kept as long as needed to resolve them.' },
         { h: 'When deletion has to wait', p: 'If you have an active booking, or money still owed to you or by you (an unpaid payout or refund), finish or cancel it first. The app tells you what is blocking.' },
@@ -103,7 +103,7 @@ export const LEGAL: Record<'terms' | 'privacy' | 'how-it-works' | 'delete-accoun
       title: 'حذف حسابك',
       sections: [
         { h: 'من داخل التطبيق', p: 'العملاء: الملف الشخصي ← حذف الحساب. المبدعون: تعديل الملف ← حذف الحساب. بعد التأكيد يُغلق حسابك فورًا: يتم تسجيل خروجك ولا يمكنك الدخول به بعد ذلك.' },
-        { h: 'من دون التطبيق', p: 'راسلنا على support@clienttalentlink.app (مؤقت) من بريد حسابك بعنوان "احذف حسابي". نحذفه خلال 7 أيام ونؤكّد لك بالبريد.' },
+        { h: 'من دون التطبيق', p: 'راسلنا على clienttalent090@gmail.com من بريد حسابك بعنوان "احذف حسابي". نحذفه خلال 7 أيام ونؤكّد لك بالبريد.' },
         { h: 'ما يُحذف', p: 'اسمك وصورتك وأرقام هاتفك ورقم Whish وأعمالك وباقاتك والمبدعون المحفوظون ورموز الإشعارات. تُلغى الطلبات والعروض المفتوحة. ويُحرَّر بريدك فيمكنك التسجيل لاحقًا بحساب جديد.' },
         { h: 'ما نحتفظ به ولأي مدة', p: 'نحتفظ بسجلات الحجوزات والمدفوعات والمبالغ المستردة والتقييمات السابقة من دون اسمك لمدة تصل إلى 7 سنوات، لأن القانون اللبناني يفرض حفظ السجلات المالية، ولأن الطرف الآخر في الحجز ما زال يحتاج إلى سجله. تُحفظ البلاغات والنزاعات طالما يلزم لحلّها.' },
         { h: 'متى يتأخر الحذف', p: 'إذا كان لديك حجز نشط أو مبلغ مستحق لك أو عليك (دفعة أو استرداد لم يُنفّذ)، أنهِه أو ألغِه أولًا. سيخبرك التطبيق بما يمنع الحذف.' },
