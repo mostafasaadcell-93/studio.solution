@@ -25,6 +25,8 @@ export function errorMessage(e: unknown, t: TFunction): string {
   if (/invalid login credentials/i.test(msg)) return t('errors.INVALID_LOGIN');
   if (/already registered|already been registered/i.test(msg)) return t('errors.EMAIL_TAKEN');
   if (/password/i.test(msg) && /6|short|weak/i.test(msg)) return t('errors.WEAK_PASSWORD');
+  if (/not authori[sz]ed|sending (confirmation|recovery|magic)|smtp|confirmation email/i.test(msg)) return t('errors.EMAIL_SEND_FAILED');
+  if (/rate limit|too many requests|over_email_send_rate_limit/i.test(msg)) return t('errors.RATE_LIMITED');
   if (/network|fetch/i.test(msg)) return t('errors.NETWORK');
   return t('errors.GENERIC');
 }
